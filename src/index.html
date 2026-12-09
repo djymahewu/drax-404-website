@@ -169,7 +169,13 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 .video-info{padding:1rem 1.1rem 1.2rem}
 .video-info h3{font-family:var(--d);font-size:1rem;line-height:1.3;margin:0 0 .45rem}
 .video-info p{color:var(--mute);font-size:.95rem;margin:0}
-@media(max-width:699px){.video-grid{grid-template-columns:1fr}}
+.events-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.event-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:1.1rem;padding:1.4rem;background:linear-gradient(145deg,rgba(47,211,200,.10),rgba(255,255,255,.035) 55%,rgba(255,255,255,.02))}
+.event-date{display:inline-flex;align-items:center;gap:.45rem;color:var(--a2);font-weight:700;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+.event-card h3{font-family:var(--d);font-size:1.2rem;line-height:1.3;margin:.8rem 0}
+.event-meta{color:var(--mute);font-size:.95rem;margin:.25rem 0}
+.event-card .btn{margin-top:1rem}
+@media(max-width:699px){.video-grid,.events-grid{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -181,7 +187,7 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 <header>
   <a class="logo" href="#home">DRAX <b>404</b></a>
   <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#music">Music</a><a href="#songs">Top Songs</a><a href="#videos">Videos</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#music">Music</a><a href="#songs">Top Songs</a><a href="#videos">Videos</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
 </header>
 <div class="mq" aria-hidden="true"><div id="mqi"></div></div>
 
@@ -242,6 +248,12 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
   <div class="video-grid" id="video-grid"><p class="p2">Video previews will appear here.</p></div>
 </section>
 
+<section class="page" id="events">
+  <h2>Upcoming events</h2>
+  <p class="p2">Catch DRAX 404 live. Event details and booking information will be posted here.</p>
+  <div class="events-grid" id="events-grid"><p class="p2">Upcoming events will appear here.</p></div>
+</section>
+
 <section class="page" id="gallery">
   <h2>Gallery</h2>
   <div class="masonry" id="mas"></div>
@@ -287,6 +299,22 @@ $$("[data-sp]").forEach(function(e){e.href=SPOTIFY});
 $$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi DRAX 404, I found you through your website.")});var socials=S.socials||{};function addSocial(box,href,host,label){if(!box||!href)return;try{var u=new URL(href);if(u.protocol!=="https:"||(u.hostname!==host&&!u.hostname.endsWith("."+host)))return;var a=document.createElement("a");a.className="btn";a.href=u.href;a.target="_blank";a.rel="noopener";a.textContent=label;box.appendChild(a)}catch(e){}}var sc=$("#social-links"),sf=$("#social-footer");addSocial(sc,socials.tiktok,"tiktok.com","TikTok");addSocial(sc,socials.instagram,"instagram.com","Instagram");addSocial(sf,socials.tiktok,"tiktok.com","TikTok");addSocial(sf,socials.instagram,"instagram.com","Instagram");
 if(S.bio){["b1","b2"].forEach(function(id,i){if(S.bio[i])$("#"+id).textContent=S.bio[i]})}
 var homePhotos=Array.isArray(S.images&&S.images.homepage)?S.images.homepage:[];if(homePhotos.length){var hs=$("#home-photo-section"),hr=$("#home-photo-strip");hs.style.display="block";homePhotos.forEach(function(src,i){var im=document.createElement("img");im.src=src;im.alt="DRAX 404 homepage photo "+(i+1);im.loading="lazy";im.style.cssText="width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid var(--line)";hr.appendChild(im)})}
+var events=Array.isArray(S.events)?S.events:[];
+var eg=$("#events-grid"),today=new Date();today.setHours(0,0,0,0);
+var upcoming=events.filter(function(ev){if(!ev||!/^\d{4}-\d{2}-\d{2}$/.test(ev.date||""))return false;var p=ev.date.split("-").map(Number),dt=new Date(p[0],p[1]-1,p[2]);return dt>=today}).sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||"").localeCompare(b.time||"")});
+eg.innerHTML="";
+if(!upcoming.length){eg.innerHTML="<p class=p2>There are no upcoming events announced right now. Check back for updates.</p>"}
+upcoming.forEach(function(ev){
+ var card=document.createElement("article");card.className="event-card";
+ var date=document.createElement("div");date.className="event-date";var parts=ev.date.split("-").map(Number);date.textContent=new Date(parts[0],parts[1]-1,parts[2]).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"long",year:"numeric"});card.appendChild(date);
+ var title=document.createElement("h3");title.textContent=ev.title||"DRAX 404 event";card.appendChild(title);
+ if(ev.time){var tm=document.createElement("p");tm.className="event-meta";tm.textContent="Time: "+ev.time;card.appendChild(tm)}
+ if(ev.venue){var venue=document.createElement("p");venue.className="event-meta";venue.textContent="Venue: "+ev.venue;card.appendChild(venue)}
+ if(ev.location){var loc=document.createElement("p");loc.className="event-meta";loc.textContent="Location: "+ev.location;card.appendChild(loc)}
+ if(ev.description){var desc=document.createElement("p");desc.className="p2";desc.textContent=ev.description;card.appendChild(desc)}
+ if(ev.link){try{var u=new URL(ev.link);if(u.protocol==="https:"||u.protocol==="http:"){var link=document.createElement("a");link.className="btn p";link.href=u.href;link.target="_blank";link.rel="noopener";link.textContent="Tickets / event details";card.appendChild(link)}}catch(e){}}
+ eg.appendChild(card);
+});
 var videos=Array.isArray(S.videos)?S.videos:[];
 var vg=$("#video-grid");
 if(videos.length){
