@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DRAX 404 – Official Artist Website</title>
+<meta name="description" content="Official website of DRAX 404. Listen on Spotify, view the gallery and send a booking enquiry on WhatsApp.">
+<meta property="og:title" content="DRAX 404 – Official Artist Website">
+<meta property="og:description" content="Listen to DRAX 404 on Spotify and send booking enquiries.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/drax.jpg">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0B;--panel:#141417;--line:#26262c;--ink:#F2F2F5;--mute:#9A9AA6;--a:#2FD3C8;--a2:#A6F3EC;
+--d:"Unbounded","Arial Black",Arial,sans-serif;--b:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--b);font-size:1.05rem;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(500px circle at var(--x,70%) var(--y,20%),rgba(47,211,200,.16),transparent 70%)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.25rem;background:rgba(10,10,11,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--d);font-weight:800;text-decoration:none;font-size:1.05rem;letter-spacing:.02em}
+.logo b{color:var(--a)}
+nav{display:flex;gap:1.75rem}
+nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:.25rem 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--a)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:2.6rem;height:2.6rem;border-radius:.6rem;cursor:pointer;place-items:center}
+svg.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+main{position:relative;z-index:1}
+.page{display:none;max-width:70rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+.page.on{display:block;animation:in .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--b);font-weight:700;font-size:1rem;padding:.9rem 1.5rem;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
+.btn.p{background:var(--a);border-color:var(--a);color:#0A0A0B}
+.btn.p:hover{background:var(--a2);box-shadow:0 8px 30px rgba(47,211,200,.4)}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero{display:grid;gap:2rem;align-items:center;min-height:calc(100svh - 9rem)}
+h1{font-family:var(--d);font-weight:800;font-size:clamp(3.4rem,17vw,9.5rem);line-height:.9;letter-spacing:-.04em;margin:0 0 1.2rem}
+h1 .n{display:block;color:transparent;-webkit-text-stroke:2px var(--a);animation:glitch 4s infinite}
+@keyframes glitch{0%,92%,100%{transform:none;text-shadow:none}94%{transform:translateX(-5px);text-shadow:5px 0 #ff3c6e,-5px 0 #3cf0ff}96%{transform:translateX(4px);text-shadow:-4px 0 #ff3c6e,4px 0 #3cf0ff}}
+.lede{font-size:1.2rem;color:var(--mute);max-width:30rem;margin:0 0 1.8rem}
+.photo{border-radius:1.2rem;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(47,211,200,.15)}
+h2{font-family:var(--d);font-weight:800;font-size:clamp(1.8rem,6vw,3.2rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 1.5rem}
+.glass{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:1.2rem;padding:1.5rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.rel{display:grid;gap:1.5rem;grid-template-columns:1fr;align-items:center;margin-top:3rem}
+.rel .art{border-radius:.9rem;overflow:hidden}
+.rel h3{font-family:var(--d);font-size:1.4rem;margin:.3rem 0 .6rem}
+.tag{color:var(--a2);font-weight:700;font-size:.95rem}
+.p2{max-width:40rem;color:var(--mute);margin:0 0 1.2rem}
+.about{display:grid;gap:2rem}
+.masonry{columns:1;column-gap:1rem}
+.masonry button{display:block;width:100%;margin:0 0 1rem;padding:0;border:1px solid var(--line);background:none;border-radius:.9rem;overflow:hidden;cursor:zoom-in;break-inside:avoid}
+.masonry img{width:100%;transition:transform .5s}
+.masonry button:hover img{transform:scale(1.04)}
+form{display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:500;color:var(--mute);font-size:.95rem}
+input,textarea{font:inherit;color:var(--ink);background:#0d0d10;border:1px solid var(--line);border-radius:.7rem;padding:.8rem 1rem;width:100%}
+input:focus,textarea:focus{border-color:var(--a);outline:none}
+.grid2{display:grid;gap:2rem}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:1.5rem 1.25rem 2.5rem;color:var(--mute);font-size:.95rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,6,.94);display:none;align-items:center;justify-content:center;padding:1rem}
+#lb.on{display:flex}
+#lb img{max-height:86vh;max-width:100%;width:auto;border-radius:.6rem}
+#lb button{position:absolute;background:rgba(255,255,255,.1);color:#fff;border:0;width:3rem;height:3rem;border-radius:99px;cursor:pointer;font-size:1.3rem}
+#lb .x{top:calc(1rem + env(safe-area-inset-top,0px));right:1rem}#lb .pv{left:.6rem}#lb .nx{right:.6rem}
+#load{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+#load.off{opacity:0;visibility:hidden}
+#load span{font-family:var(--d);font-weight:800;font-size:2.2rem;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35;letter-spacing:.2em}}
+@media (min-width:700px){.masonry{columns:2}.hero{grid-template-columns:1.2fr 1fr}.rel{grid-template-columns:18rem 1fr}.about,.grid2{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.masonry{columns:3}}
+@media (max-width:699px){
+header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,10,11,.96)}
+.burger{display:grid}
+nav{position:fixed;inset:0;z-index:25;background:rgba(10,10,11,.97);flex-direction:column;justify-content:center;align-items:center;gap:1.5rem;display:none}
+nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)}
+.burger{position:relative;z-index:26}}
+.orb{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;animation:float 14s ease-in-out infinite alternate}
+.o1{width:26rem;height:26rem;background:#0e7f86;top:-6rem;left:-8rem;opacity:.5}
+.o2{width:22rem;height:22rem;background:#0b5a8a;bottom:-6rem;right:-6rem;opacity:.28;animation-delay:-5s}
+.o3{width:16rem;height:16rem;background:#19d3ff;top:40%;left:55%;opacity:.16;animation-delay:-9s}
+@keyframes float{to{transform:translate(60px,-80px) scale(1.25)}}
+.mq{position:relative;z-index:1;overflow:hidden;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03);padding:.7rem 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 26s linear infinite;font-family:var(--d);font-weight:800;font-size:1rem;letter-spacing:.06em}
+.mq span{margin:0 1.4rem}.mq i{color:var(--a);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.eq{display:flex;align-items:flex-end;gap:4px;height:46px;margin:0 0 1.5rem}
+.eq i{width:6px;height:100%;border-radius:3px;background:linear-gradient(var(--a2),var(--a));transform-origin:bottom;animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.12)}to{transform:scaleY(1)}}
+.sh{display:block;background:linear-gradient(100deg,#fff 30%,var(--a2) 50%,#fff 70%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sh 5s linear infinite}
+@keyframes sh{to{background-position:-200% center}}
+.rot{font-family:var(--d);font-weight:500;color:var(--a2);height:1.7rem;margin-bottom:.8rem}
+.rot b{display:inline-block;font-weight:500;animation:in .5s both}
+.photo{transition:transform .2s ease-out}
+.rel .art{position:relative;border-radius:50%;width:min(16rem,70vw);justify-self:center;animation:spin 14s linear infinite;box-shadow:0 0 0 8px #111,0 20px 60px rgba(47,211,200,.35)}
+.rel .art::after{content:"";position:absolute;inset:43%;background:var(--bg);border-radius:50%;box-shadow:0 0 0 3px #111}
+.rel .art:hover{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn.p{position:relative;overflow:hidden}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.5s infinite}
+@keyframes shine{40%,100%{transform:translateX(120%)}}
+.page.on .masonry button{animation:in .6s both}
+.bgp{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(180deg,rgba(10,10,11,.35) 0%,rgba(10,10,11,.78) 55%,#0A0A0B 100%),linear-gradient(90deg,#0A0A0B 0%,rgba(10,10,11,.15) 70%),var(--photo);background-size:cover;background-position:center top;background-repeat:no-repeat}
+@media (min-width:700px){.bgp{background-size:auto 130%;background-position:right top;background-image:linear-gradient(180deg,rgba(10,10,11,.25) 0%,rgba(10,10,11,.7) 60%,#0A0A0B 100%),linear-gradient(90deg,#0A0A0B 5%,rgba(10,10,11,.25) 75%),var(--photo)}}
+.sp{width:100%;height:352px;border:0;border-radius:14px;margin-top:2rem;background:var(--panel)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1.5rem 0 2rem}
+.tile{position:relative;aspect-ratio:1/1;padding:0;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:var(--panel);cursor:pointer;color:#fff;font:inherit;text-align:left}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s}
+.tile:hover img{transform:scale(1.07)}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 45%,rgba(0,0,0,.85))}
+.tile .meta{position:absolute;z-index:2;left:.7rem;right:.7rem;bottom:.8rem;font-weight:700;font-size:.95rem;line-height:1.2}
+.tile .ico{position:absolute;z-index:2;top:.6rem;right:.6rem;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;background:rgba(10,10,11,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:.8rem;transition:background .2s,transform .2s}
+.tile:hover .ico{background:var(--a);color:#0A0A0B;transform:scale(1.1)}
+.tile .ico::before{content:"\25B6"}.tile.pl .ico::before{content:"\275A\275A"}
+.tile.pl{border-color:var(--a);box-shadow:0 0 0 2px var(--a),0 10px 40px rgba(47,211,200,.35)}
+.tile .bar{position:absolute;z-index:3;left:0;bottom:0;height:4px;width:0;background:var(--a)}
+.tile .eqm{position:absolute;z-index:2;left:.7rem;top:.7rem;display:none;gap:3px;align-items:flex-end;height:1.4rem}
+.tile.pl .eqm{display:flex}
+.tile .eqm i{width:4px;height:100%;background:var(--a2);border-radius:2px;transform-origin:bottom;animation:eq .5s ease-in-out infinite alternate}
+.tile .eqm i:nth-child(2){animation-duration:.35s}.tile .eqm i:nth-child(3){animation-duration:.65s}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1000px){.tiles{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="load"><span>404</span></div>
+<div class="bgp"></div>
+<div class="glow" id="glow"></div>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<header>
+  <a class="logo" href="#home">DRAX <b>404</b></a>
+  <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav id="nav"><a href="#home">Home</a><a href="#about">About</a><a href="#music">Music</a><a href="#songs">Top Songs</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+</header>
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<main>
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <h1><span class="sh">DRAX</span><span class="n">404</span></h1>
+      <div class="rot" id="rot" aria-hidden="true"></div>
+      <div class="eq" id="eq" aria-hidden="true"></div>
+      <p class="lede">New music, visuals and bookings from DRAX 404. Start with the latest on Spotify.</p>
+      <div class="row">
+        <a class="btn p" data-sp href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Listen now</a>
+        <a class="btn" href="#contact">Book DRAX 404</a>
+      </div>
+    </div>
+    <div class="photo"><img data-img="hero" alt="DRAX 404 – replace with artist photograph"></div>
+  </div>
+  <div class="rel glass">
+    <div class="art"><img data-img="cover" alt="Latest release artwork"></div>
+    <div><span class="tag">Latest release</span><h3>Stream the latest on Spotify</h3><p class="p2">Every new single and project from DRAX 404 appears on Spotify first.</p><a class="btn p" data-sp href="#" target="_blank" rel="noopener">Open on Spotify</a></div>
+  </div>
+</section>
+
+<section class="page" id="about">
+  <h2>About DRAX 404</h2>
+  <div class="about">
+    <div class="photo"><img data-img="about" alt="DRAX 404 portrait – replace with artist photograph"></div>
+    <div>
+      <p class="p2" id="b1">DRAX 404 is an upcoming music artist building a sound and an identity release by release. This site is the home for the music, the visuals and the people who want to work with him.</p>
+      <p class="p2" id="b2">The catalogue grows on Spotify, where new releases land first. For shows, features and collaborations, use the contact page.</p>
+      <div class="row"><a class="btn p" data-sp href="#" target="_blank" rel="noopener">Hear the music</a><a class="btn" href="#gallery">See the gallery</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="music">
+  <h2>Music</h2>
+  <div class="rel glass" style="margin-top:0">
+    <div class="art"><img data-img="cover" alt="Release artwork"></div>
+    <div><span class="tag">Spotify</span><h3>The full catalogue</h3><p class="p2">Singles, projects and new releases are all on the official DRAX 404 artist profile.</p><a class="btn p" data-sp href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>Listen on Spotify</a></div>
+  </div>
+  <iframe class="sp" title="DRAX 404 on Spotify" src="https://open.spotify.com/embed/artist/4kfh6U9h2LT9GyMetnFltW?theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <p class="p2" style="margin-top:1rem">Press play to hear previews. Log in to Spotify in the player for full songs.</p>
+</section>
+
+<section class="page" id="songs">
+  <h2>Top songs</h2>
+  <p class="p2">Tap a cover to hear a preview.</p>
+  <div class="tiles" id="tiles"></div>
+  <a class="btn p" data-sp href="#" target="_blank" rel="noopener">Hear the full songs on Spotify</a>
+</section>
+
+<section class="page" id="gallery">
+  <h2>Gallery</h2>
+  <div class="masonry" id="mas"></div>
+</section>
+
+<section class="page" id="contact">
+  <h2>Bookings &amp; contact</h2>
+  <div class="grid2">
+    <div class="glass">
+      <p class="p2">For shows, features and collaborations, message DRAX 404 directly on WhatsApp.</p>
+      <a class="btn p" data-wa href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-5A8 8 0 1 1 21 12z"/></svg>Chat on WhatsApp</a>
+      <p class="p2" style="margin-top:1.2rem">Or listen first: <a href="#" data-sp target="_blank" rel="noopener">DRAX 404 on Spotify</a></p>
+    </div>
+    <form class="glass" id="bk">
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Event and date<input name="e" required placeholder="e.g. Club night, 20 March"></label>
+      <label>Details<textarea name="m" rows="4" required></textarea></label>
+      <button class="btn p" type="submit">Send enquiry on WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 DRAX 404</span><span><a data-sp href="#" target="_blank" rel="noopener">Spotify</a> · <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button></div>
+
+<script>
+/* ===== EDIT HERE ===== */
+var SPOTIFY="https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW";
+var WA="26879259723"; /* 268 = Eswatini country code + 79259723 */
+function art(w,h,hue){var s="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 "+w+" "+h+"' width='"+w+"' height='"+h+"'><defs><radialGradient id='g' cx='.3' cy='.2' r='1.1'><stop offset='0' stop-color='hsl("+hue+",75%,48%)'/><stop offset='1' stop-color='#0A0A0B'/></radialGradient></defs><rect width='"+w+"' height='"+h+"' fill='url(#g)'/><text x='50%' y='54%' text-anchor='middle' fill='#fff' fill-opacity='.8' font-family='Arial Black,Arial' font-weight='900' font-size='"+Math.round(Math.min(w,h)*.22)+"'>404</text></svg>";return "data:image/svg+xml,"+encodeURIComponent(s)}
+/* Replace any src below with your own file, e.g. "/images/drax-1.jpg". Gallery keeps each image's own aspect ratio. */
+var PHOTO="drax.jpg";
+var IMG={hero:PHOTO,about:PHOTO,cover:art(800,800,180)};
+var GAL=[{src:PHOTO,alt:"DRAX 404 portrait"},{src:art(1000,700,185,1),alt:"Gallery image 2"},{src:art(800,1000,170),alt:"Gallery image 3"},{src:art(1000,640,195),alt:"Gallery image 4"},{src:art(800,800,165),alt:"Gallery image 5"}];
+/* ===================== */
+function boot(){var S=window.SITE||{};if(S.spotify)SPOTIFY=S.spotify;if(S.wa)WA=S.wa;if(S.gallery&&S.gallery.length)GAL=S.gallery;
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+document.documentElement.style.setProperty("--photo","url("+PHOTO+")");
+$$("[data-img]").forEach(function(e){e.src=IMG[e.dataset.img]});
+$$("[data-sp]").forEach(function(e){e.href=SPOTIFY});
+$$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi DRAX 404, I found you through your website.")});
+if(S.bio){["b1","b2"].forEach(function(id,i){if(S.bio[i])$("#"+id).textContent=S.bio[i]})}
+var mas=$("#mas");GAL.forEach(function(g,i){var b=document.createElement("button");b.setAttribute("aria-label","Open image "+(i+1));b.innerHTML="<img loading='lazy' src='"+g.src+"' alt='"+g.alt+"'>";b.onclick=function(){openLb(i)};b.style.animationDelay=i*90+"ms";mas.appendChild(b)});
+var cur=0,lb=$("#lb"),li=$("img",lb);
+function openLb(i){cur=(i+GAL.length)%GAL.length;li.src=GAL[cur].src;li.alt=GAL[cur].alt;lb.classList.add("on")}
+function close(){lb.classList.remove("on")}
+$(".x",lb).onclick=close;$(".pv",lb).onclick=function(){openLb(cur-1)};$(".nx",lb).onclick=function(){openLb(cur+1)};
+lb.onclick=function(e){if(e.target===lb)close()};
+document.onkeydown=function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")openLb(cur-1);if(e.key==="ArrowRight")openLb(cur+1)};
+/* TOP SONGS: one object per tile. cover = square image, preview = short audio file (e.g. "/audio/song.mp3"). Tiles without a preview play a demo tone. */
+var TRACKS=[{title:"Demo track 1",cover:art(800,800,170)},{title:"Demo track 2",cover:art(800,800,185)},{title:"Demo track 3",cover:art(800,800,200)},{title:"Demo track 4",cover:art(800,800,160)},{title:"Demo track 5",cover:art(800,800,190)},{title:"Demo track 6",cover:art(800,800,175)}];
+if(S.tracks&&S.tracks.length)TRACKS=S.tracks;
+var cp=null,tm=null,AC=null;
+function tone(s){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var t=AC.currentTime,g=AC.createGain(),sc=[0,3,5,7,10,12],base=110*Math.pow(2,s/12),os=[],k;g.gain.value=.14;g.connect(AC.destination);for(k=0;k<12;k++){var o=AC.createOscillator(),e=AC.createGain(),st=t+k*.5;o.type=k%2?"triangle":"sawtooth";o.frequency.value=base*Math.pow(2,sc[(k*(s+2))%6]/12);e.gain.setValueAtTime(.0001,st);e.gain.exponentialRampToValueAtTime(.8,st+.03);e.gain.exponentialRampToValueAtTime(.0001,st+.45);o.connect(e);e.connect(g);o.start(st);o.stop(st+.5);os.push(o)}return{stop:function(){g.disconnect();os.forEach(function(o){try{o.stop()}catch(x){}})}}}
+function stopAll(){if(cp){cp.stop();cp=null}clearInterval(tm);$$(".tile").forEach(function(t){t.classList.remove("pl");t.querySelector(".bar").style.width="0"})}
+TRACKS.forEach(function(k,i){var b=document.createElement("button");b.className="tile";b.setAttribute("aria-label","Play "+k.title);b.innerHTML="<img loading='lazy' alt='' src='"+k.cover+"'><span class='eqm'><i></i><i></i><i></i></span><span class='ico'></span><span class='meta'>"+k.title+"</span><span class='bar'></span>";
+b.onclick=function(){if(!k.preview&&k.url){window.open(k.url,"_blank","noopener");return}var was=b.classList.contains("pl"),bar=b.querySelector(".bar"),t0=Date.now();stopAll();if(was)return;b.classList.add("pl");
+if(k.preview){var a=new Audio(k.preview);a.play().catch(function(){stopAll()});a.onended=stopAll;cp={stop:function(){a.pause()}};tm=setInterval(function(){var d=Math.min(a.duration||30,30);bar.style.width=Math.min(100,a.currentTime/d*100)+"%";if(a.currentTime>=d)stopAll()},100)}
+else{cp=tone(i);tm=setInterval(function(){var p=(Date.now()-t0)/6000;bar.style.width=Math.min(100,p*100)+"%";if(p>=1)stopAll()},100)}};
+$("#tiles").appendChild(b)});
+var nav=$("#nav"),bg=$("#bg");
+function menu(o){nav.classList.toggle("on",o);bg.setAttribute("aria-expanded",o)}
+bg.onclick=function(){menu(!nav.classList.contains("on"))};
+function route(){if(typeof stopAll==="function")stopAll();var h=(location.hash||"#home").slice(1);if(!$("#"+h)||!$("#"+h).classList.contains("page"))h="home";
+$$(".page").forEach(function(p){p.classList.toggle("on",p.id===h)});
+$$("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+menu(false);window.scrollTo(0,0);document.title=(h==="home"?"":h.charAt(0).toUpperCase()+h.slice(1)+" – ")+"DRAX 404"+(h==="home"?" – Official Artist Website":"")}
+window.addEventListener("hashchange",route);route();
+$("#bk").onsubmit=function(e){e.preventDefault();var f=e.target;var t="Booking enquiry for DRAX 404\nName: "+f.n.value+"\nEvent and date: "+f.e.value+"\nDetails: "+f.m.value;window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(t),"_blank","noopener")};
+document.addEventListener("pointermove",function(e){var g=$("#glow");g.style.setProperty("--x",e.clientX+"px");g.style.setProperty("--y",e.clientY+"px")});
+(function(){var e=$("#eq"),i,t="";for(i=0;i<28;i++){var b=document.createElement("i");b.style.animationDuration=(.45+Math.random()*.9)+"s";b.style.animationDelay=(-Math.random())+"s";e.appendChild(b)}
+for(i=0;i<6;i++)t+="<span>DRAX 404</span><span><i>✦</i></span><span>NEW MUSIC</span><span><i>✦</i></span>";$("#mqi").innerHTML=t+t;
+var W=["New music.","New visuals.","Live bookings."],w=0;function rw(){$("#rot").innerHTML="<b>"+W[w++%W.length]+"</b>"}rw();setInterval(rw,2200);
+$$(".photo").forEach(function(p){p.addEventListener("pointermove",function(ev){var r=p.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;p.style.transform="perspective(900px) rotateY("+x*12+"deg) rotateX("+(-y*12)+"deg)"});p.addEventListener("pointerleave",function(){p.style.transform=""})})})();
+setTimeout(function(){$("#load").classList.add("off")},700);
+}
+fetch("content.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(d){window.SITE=d||{};boot()});
+</script>
+</body>
+</html>
