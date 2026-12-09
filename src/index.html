@@ -172,6 +172,7 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 .downloads-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
 .download-card{display:flex;gap:1rem;align-items:center;border:1px solid var(--line);border-radius:1rem;padding:1rem;background:rgba(255,255,255,.035);min-width:0}
 .download-card img{width:104px;height:104px;object-fit:cover;border-radius:.7rem;flex:none}
+.download-art-placeholder{width:104px;height:104px;display:grid;place-items:center;flex:none;border-radius:.7rem;background:linear-gradient(145deg,rgba(47,211,200,.22),rgba(255,255,255,.06));color:var(--a2);font-size:3rem}
 .download-card h3{font-family:var(--d);font-size:1.1rem;margin:0 0 .5rem;overflow-wrap:anywhere}
 .download-card .p2{margin:.25rem 0 .7rem}
 .download-actions{display:flex;gap:.5rem;flex-wrap:wrap}
@@ -317,7 +318,9 @@ if(!downloads.length){dg.innerHTML="<p class=p2>No free downloads have been adde
 downloads.forEach(function(track){
  if(!track||!track.title)return;
  var card=document.createElement("article");card.className="download-card";
- if(track.cover){try{var cu=new URL(track.cover);if(cu.protocol==="https:"||cu.protocol==="http:"){var image=document.createElement("img");image.src=cu.href;image.alt=track.title+" cover";image.loading="lazy";card.appendChild(image)}}catch(e){}}
+ var matchedCover=(Array.isArray(S.tracks)?S.tracks:[]).find(function(song){return song&&song.title&&song.title.trim().toLowerCase()===track.title.trim().toLowerCase()&&(song.cover||song.image)});
+var coverSrc=matchedCover&&(matchedCover.cover||matchedCover.image);
+if(coverSrc){var image=document.createElement("img");image.src=coverSrc;image.alt=track.title+" cover";image.loading="lazy";card.appendChild(image)}else{var art=document.createElement("div");art.className="download-art-placeholder";art.setAttribute("aria-hidden","true");art.textContent="♪";card.appendChild(art)}
  var body=document.createElement("div");body.style.minWidth="0";
  var title=document.createElement("h3");title.textContent=track.title;body.appendChild(title);
  var actions=document.createElement("div");actions.className="download-actions";
