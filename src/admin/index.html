@@ -24,7 +24,7 @@
 }
 
 </style></head><body>
-<header><h1>DRAX <b>404</b> · Admin dashboard</h1><div class="tabs hidden" id="tabs"><button class="active" data-tab="basics">Basics</button><button data-tab="home">Homepage</button><button data-tab="bio">Biography</button><button data-tab="music">Top songs</button><button data-tab="gallery">Gallery</button><button data-tab="socials">Socials</button></div></header>
+<header><h1>DRAX <b>404</b> · Admin dashboard</h1><div class="tabs hidden" id="tabs"><button class="active" data-tab="basics">Basics</button><button data-tab="home">Homepage</button><button data-tab="bio">Biography</button><button data-tab="music">Top songs</button><button data-tab="videos">Videos</button><button data-tab="gallery">Gallery</button><button data-tab="socials">Socials</button></div></header>
 <main>
 <section id="login" class="card login"><h2>Administrator sign in</h2><p class="muted">Sign in to manage the public DRAX 404 website.</p><form id="loginForm"><label>Admin password<input id="password" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Sign in</button></form><p id="loginMessage" class="status" role="status"></p></section>
 <div id="app" class="hidden">
@@ -36,6 +36,7 @@
 </div><div class="card"><h3>Homepage photo collection</h3><p class="muted">Add multiple photos to a photo strip on the homepage. Upload several at once, remove any photo, then save.</p><label>Add homepage photos<input id="homeGalleryFiles" type="file" accept="image/*" multiple></label><div id="homeGalleryList" class="grid"></div></div></section>
 <section class="pane" id="bio"><h2>Biography</h2><p class="muted">These paragraphs appear on the About page.</p><div class="card"><label>Paragraph 1<textarea id="bio1" rows="5"></textarea></label><label>Paragraph 2<textarea id="bio2" rows="5"></textarea></label></div></section>
 <section class="pane" id="music"><h2>Top songs</h2><p class="muted">Add tracks, upload square covers, and supply a Spotify track link or a preview URL. Songs can be reordered.</p><div id="songsList"></div><button class="btn primary" id="addSong" type="button">+ Add song</button></section>
+<section class="pane" id="videos"><h2>Video previews</h2><p class="muted">Add public YouTube, Vimeo or direct MP4/WebM video links. These appear on the public Videos page. Use a share/embed link, not a private link.</p><div id="videosList"></div><button class="btn primary" id="addVideo" type="button">+ Add video preview</button></section>
 <section class="pane" id="gallery"><h2>Gallery</h2><p class="muted">Upload multiple images. Add descriptions, remove images, then save.</p><div class="card"><label>Add gallery photos<input id="galleryFiles" type="file" accept="image/*" multiple></label></div><div id="galleryList" class="grid"></div></section>
 <section class="pane" id="socials"><h2>Social media</h2><p class="muted">Leave a field blank to hide that social link on the public website.</p><div class="card"><label>TikTok profile URL<input id="tiktok" type="url" placeholder="https://www.tiktok.com/@drax404"></label><label>Instagram profile URL<input id="instagram" type="url" placeholder="https://www.instagram.com/"></label></div></section>
 </div></main>
@@ -58,8 +59,8 @@ function status(t,err){message($("#status"),t,!!err)}
 function render(){
 $("#spotify").value=D.spotify||"";$("#wa").value=D.wa||"";$("#bio1").value=(D.bio&&D.bio[0])||"";$("#bio2").value=(D.bio&&D.bio[1])||"";
 $("#tiktok").value=(D.socials&&D.socials.tiktok)||"";$("#instagram").value=(D.socials&&D.socials.instagram)||"";
-D.images=D.images||{};["hero","about","cover"].forEach(function(k){var el=$("#"+k+"Preview");el.src=D.images[k]||"";el.style.display=D.images[k]?"block":"none"});
-D.images.homepage=Array.isArray(D.images.homepage)?D.images.homepage:[];renderHomeGallery();renderSongs();renderGallery();status("Connected. Changes are saved when you press Save.",false)
+D.images=D.images||{};D.videos=Array.isArray(D.videos)?D.videos:[];["hero","about","cover"].forEach(function(k){var el=$("#"+k+"Preview");el.src=D.images[k]||"";el.style.display=D.images[k]?"block":"none"});
+D.images.homepage=Array.isArray(D.images.homepage)?D.images.homepage:[];renderHomeGallery();renderSongs();renderVideos();renderGallery();status("Connected. Changes are saved when you press Save.",false)
 }
 async function uploadHome(key,file){if(!file)return;status("Uploading "+key+" image…");try{D.images=D.images||{};D.images[key]=await upload(file);render();status("Image uploaded. Save changes to publish it.",false)}catch(e){status(e.message,true)}}
 ["hero","about","cover"].forEach(function(k){$("#"+k+"File").onchange=function(){uploadHome(k,this.files[0]);this.value=""}});
@@ -75,6 +76,20 @@ $$("[data-up]").forEach(function(e){e.onclick=function(){var i=+e.dataset.up;if(
 $$("[data-down]").forEach(function(e){e.onclick=function(){var i=+e.dataset.down;if(i<D.tracks.length-1){var x=D.tracks.splice(i,1)[0];D.tracks.splice(i+1,0,x);renderSongs()}}});
 $$("[data-remove-song]").forEach(function(e){e.onclick=function(){D.tracks.splice(+e.dataset.removeSong,1);renderSongs()}});
 }
+function renderVideos(){
+ var root=$("#videosList");root.innerHTML="";
+ (D.videos||[]).forEach(function(v,i){
+  var box=document.createElement("div");box.className="item";
+  box.innerHTML="<div class='grid'><div><label>Video title<input data-video-title='"+i+"' value='"+esc(v.title||"")+"'></label><label>Video URL<input data-video-url='"+i+"' type='url' placeholder='https://youtu.be/… or https://…/clip.mp4' value='"+esc(v.url||"")+"'></label><label>Description (optional)<textarea data-video-description='"+i+"' rows='3'>"+esc(v.description||"")+"</textarea></label><button class='btn danger' data-remove-video='"+i+"' type='button'>Remove video</button></div><div><p class='small'>Preview link</p><p class='muted' style='overflow-wrap:anywhere'>"+esc(v.url||"Add a video URL to preview it on the public site.")+"</p></div></div>";
+  root.appendChild(box);
+ });
+ $("[data-video-title]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoTitle].title=e.value}});
+ $("[data-video-url]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoUrl].url=e.value}});
+ $("[data-video-description]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoDescription].description=e.value}});
+ $("[data-remove-video]").forEach(function(e){e.onclick=function(){D.videos.splice(+e.dataset.removeVideo,1);renderVideos();status("Video removed. Save changes to publish.",false)}});
+}
+$("#addVideo").onclick=function(){D.videos=D.videos||[];if(D.videos.length>=30){status("Maximum 30 video previews.",true);return}D.videos.push({title:"",url:"",description:""});renderVideos()};
+
 $("#addSong").onclick=function(){D.tracks=D.tracks||[];D.tracks.push({title:"",cover:"",preview:"",url:""});renderSongs()};
 function renderGallery(){var root=$("#galleryList");root.innerHTML="";(D.gallery||[]).forEach(function(g,i){var box=document.createElement("div");box.className="item";box.innerHTML="<img alt='' src='"+esc(g.src)+"'><label>Description<input data-alt='"+i+"' value='"+esc(g.alt||"")+"'></label><button class='btn danger' data-remove-gallery='"+i+"' type='button'>Remove image</button>";root.appendChild(box)});
 $$("[data-alt]").forEach(function(e){e.oninput=function(){D.gallery[+e.dataset.alt].alt=e.value}});
