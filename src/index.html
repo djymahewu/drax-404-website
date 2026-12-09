@@ -203,7 +203,7 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
     <div class="glass">
       <p class="p2">For shows, features and collaborations, message DRAX 404 directly on WhatsApp.</p>
       <a class="btn p" data-wa href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-5A8 8 0 1 1 21 12z"/></svg>Chat on WhatsApp</a>
-      <p class="p2" style="margin-top:1.2rem">Or listen first: <a href="#" data-sp target="_blank" rel="noopener">DRAX 404 on Spotify</a></p>
+      <div class="row" id="social-links"></div><p class="p2" style="margin-top:1.2rem">Or listen first: <a href="#" data-sp target="_blank" rel="noopener">DRAX 404 on Spotify</a></p>
     </div>
     <form class="glass" id="bk">
       <label>Your name<input name="n" required autocomplete="name"></label>
@@ -215,7 +215,7 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 </section>
 </main>
 
-<footer><span>© 2026 DRAX 404</span><span><a data-sp href="#" target="_blank" rel="noopener">Spotify</a> · <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span></footer>
+<footer><span>© 2026 DRAX 404</span><span><a data-sp href="#" target="_blank" rel="noopener">Spotify</a> · <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span><span id="social-footer"></span></footer>
 
 <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">‹</button><img alt=""><button class="nx" aria-label="Next">›</button></div>
 
@@ -229,12 +229,12 @@ var PHOTO="https://drax404-mdlulisakhile273-6766.vercel.app/drax.jpg";
 var IMG={hero:PHOTO,about:PHOTO,cover:art(800,800,180)};
 var GAL=[{src:PHOTO,alt:"DRAX 404 portrait"},{src:art(1000,700,185,1),alt:"Gallery image 2"},{src:art(800,1000,170),alt:"Gallery image 3"},{src:art(1000,640,195),alt:"Gallery image 4"},{src:art(800,800,165),alt:"Gallery image 5"}];
 /* ===================== */
-function boot(){var S=window.SITE||{};if(S.spotify)SPOTIFY=S.spotify;if(S.wa)WA=S.wa;if(S.gallery&&S.gallery.length)GAL=S.gallery;
+function boot(){var S=window.SITE||{};if(S.spotify)SPOTIFY=S.spotify;if(S.wa)WA=S.wa;if(Array.isArray(S.gallery))GAL=S.gallery;if(S.images){["hero","about","cover"].forEach(function(k){if(S.images[k])IMG[k]=S.images[k]});if(S.images.hero)PHOTO=S.images.hero;}
 var $=function(s,r){return(r||document).querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
 document.documentElement.style.setProperty("--photo","url("+PHOTO+")");
 $$("[data-img]").forEach(function(e){e.src=IMG[e.dataset.img]});
 $$("[data-sp]").forEach(function(e){e.href=SPOTIFY});
-$$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi DRAX 404, I found you through your website.")});
+$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi DRAX 404, I found you through your website.")});var socials=S.socials||{};function addSocial(box,href,host,label){if(!box||!href)return;try{var u=new URL(href);if(u.protocol!=="https:"||(u.hostname!==host&&!u.hostname.endsWith("."+host)))return;var a=document.createElement("a");a.className="btn";a.href=u.href;a.target="_blank";a.rel="noopener";a.textContent=label;box.appendChild(a)}catch(e){}}var sc=$("#social-links"),sf=$("#social-footer");addSocial(sc,socials.tiktok,"tiktok.com","TikTok");addSocial(sc,socials.instagram,"instagram.com","Instagram");addSocial(sf,socials.tiktok,"tiktok.com","TikTok");addSocial(sf,socials.instagram,"instagram.com","Instagram");
 if(S.bio){["b1","b2"].forEach(function(id,i){if(S.bio[i])$("#"+id).textContent=S.bio[i]})}
 var mas=$("#mas");GAL.forEach(function(g,i){var b=document.createElement("button");b.setAttribute("aria-label","Open image "+(i+1));b.innerHTML="<img loading='lazy' src='"+g.src+"' alt='"+g.alt+"'>";b.onclick=function(){openLb(i)};b.style.animationDelay=i*90+"ms";mas.appendChild(b)});
 var cur=0,lb=$("#lb"),li=$("img",lb);
@@ -244,9 +244,9 @@ $(".x",lb).onclick=close;$(".pv",lb).onclick=function(){openLb(cur-1)};$(".nx",l
 lb.onclick=function(e){if(e.target===lb)close()};
 document.onkeydown=function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")openLb(cur-1);if(e.key==="ArrowRight")openLb(cur+1)};
 /* TOP SONGS: one object per tile. cover = square image, preview = short audio file (e.g. "/audio/song.mp3"). Tiles without a preview play a demo tone. */
-var TRACKS=[{title:"Demo track 1",cover:art(800,800,170)},{title:"Demo track 2",cover:art(800,800,185)},{title:"Demo track 3",cover:art(800,800,200)},{title:"Demo track 4",cover:art(800,800,160)},{title:"Demo track 5",cover:art(800,800,190)},{title:"Demo track 6",cover:art(800,800,175)}];
-if(S.tracks&&S.tracks.length)TRACKS=S.tracks;
-var cp=null,tm=null,AC=null;
+var TRACKS=[];
+if(Array.isArray(S.tracks))TRACKS=S.tracks;
+if(!TRACKS.length)$("#tiles").innerHTML="<p class=p2>Top songs will appear here when added in the admin dashboard.</p>";var cp=null,tm=null,AC=null;
 function tone(s){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();var t=AC.currentTime,g=AC.createGain(),sc=[0,3,5,7,10,12],base=110*Math.pow(2,s/12),os=[],k;g.gain.value=.14;g.connect(AC.destination);for(k=0;k<12;k++){var o=AC.createOscillator(),e=AC.createGain(),st=t+k*.5;o.type=k%2?"triangle":"sawtooth";o.frequency.value=base*Math.pow(2,sc[(k*(s+2))%6]/12);e.gain.setValueAtTime(.0001,st);e.gain.exponentialRampToValueAtTime(.8,st+.03);e.gain.exponentialRampToValueAtTime(.0001,st+.45);o.connect(e);e.connect(g);o.start(st);o.stop(st+.5);os.push(o)}return{stop:function(){g.disconnect();os.forEach(function(o){try{o.stop()}catch(x){}})}}}
 function stopAll(){if(cp){cp.stop();cp=null}clearInterval(tm);$$(".tile").forEach(function(t){t.classList.remove("pl");t.querySelector(".bar").style.width="0"})}
 TRACKS.forEach(function(k,i){var b=document.createElement("button");b.className="tile";b.setAttribute("aria-label","Play "+k.title);b.innerHTML="<img loading='lazy' alt='' src='"+k.cover+"'><span class='eqm'><i></i><i></i><i></i></span><span class='ico'></span><span class='meta'>"+k.title+"</span><span class='bar'></span>";
@@ -270,7 +270,7 @@ var W=["New music.","New visuals.","Live bookings."],w=0;function rw(){$("#rot")
 $$(".photo").forEach(function(p){p.addEventListener("pointermove",function(ev){var r=p.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;p.style.transform="perspective(900px) rotateY("+x*12+"deg) rotateX("+(-y*12)+"deg)"});p.addEventListener("pointerleave",function(){p.style.transform=""})})})();
 setTimeout(function(){$("#load").classList.add("off")},700);
 }
-fetch("content.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(d){window.SITE=d||{};boot()});
+fetch("/api/content",{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject()}).catch(function(){return fetch("/content.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}})}).catch(function(){return{}}).then(function(d){window.SITE=d||{};boot()});
 </script>
 </body>
 </html>
