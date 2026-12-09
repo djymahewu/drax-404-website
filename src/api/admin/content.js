@@ -9,6 +9,9 @@ export default async function handler(req,res){
       const c=req.body?.content;
       if(!c||typeof c!=="object"||Array.isArray(c))return res.status(400).json({error:"Invalid content payload."});
       if(!Array.isArray(c.bio)||!Array.isArray(c.gallery)||!Array.isArray(c.tracks))return res.status(400).json({error:"Biography, gallery and songs must be arrays."});
+      if(c.videos===undefined)c.videos=[];
+      if(!Array.isArray(c.videos)||c.videos.length>30)return res.status(400).json({error:"Video previews must be an array with no more than 30 items."});
+      for(const v of c.videos){if(!v||typeof v.title!=="string"||typeof v.description!=="string"||typeof v.url!=="string"||v.title.length>120||v.description.length>500||v.url.length>2000)return res.status(400).json({error:"A video preview has invalid or oversized fields."});try{const u=new URL(v.url);if(u.protocol!=="https:"&&u.protocol!=="http:")throw new Error();}catch(e){return res.status(400).json({error:"Each video must have a valid http or https URL."});}}
       if(c.gallery.length>100||c.tracks.length>50)return res.status(400).json({error:"Too many gallery images or songs."});
       await saveContent(c);return res.status(200).json({ok:true});
     }
