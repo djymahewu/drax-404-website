@@ -321,7 +321,7 @@ downloads.forEach(function(track){
  var body=document.createElement("div");body.style.minWidth="0";
  var title=document.createElement("h3");title.textContent=track.title;body.appendChild(title);
  var actions=document.createElement("div");actions.className="download-actions";
- if(track.mp3Url){try{var mu=new URL(track.mp3Url);if((mu.protocol==="https:"||mu.protocol==="http:")&&/\\.mp3(?:$|[?#])/i.test(mu.href)){var dl=document.createElement("a");dl.className="btn p";dl.href=mu.href;dl.target="_blank";dl.rel="noopener";dl.textContent="Download MP3";actions.appendChild(dl)}}catch(e){}}
+ if(track.mp3Url){try{var mu=new URL(track.mp3Url);if((mu.protocol==="https:"||mu.protocol==="http:")&&/\.mp3(?:$|[?#])/i.test(mu.href)){var dl=document.createElement("a");dl.className="btn p";dl.href=mu.href;dl.target="_blank";dl.rel="noopener";dl.textContent="Download MP3";actions.appendChild(dl)}}catch(e){}}
  if(track.youtubeUrl){try{var yu=new URL(track.youtubeUrl);if((yu.protocol==="https:"||yu.protocol==="http:")&&(yu.hostname==="youtube.com"||yu.hostname.endsWith(".youtube.com")||yu.hostname==="youtu.be")){var watch=document.createElement("a");watch.className="btn";watch.href=yu.href;watch.target="_blank";watch.rel="noopener";watch.textContent="Listen on YouTube";actions.appendChild(watch)}}catch(e){}}
  if(actions.children.length)body.appendChild(actions);else{var note=document.createElement("p");note.className="p2";note.textContent="Download link coming soon.";body.appendChild(note)}
  card.appendChild(body);dg.appendChild(card);
