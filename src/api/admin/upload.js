@@ -15,5 +15,5 @@ export default async function handler(req,res){
     const name=String(req.body?.filename||"image").replace(/[^a-zA-Z0-9._-]/g,"-").slice(0,70);
     const blob=await put("uploads/"+Date.now()+"-"+name.replace(/\.[^.]+$/,"")+"."+ext,bytes,{access:"public",addRandomSuffix:true,contentType:match[1],cacheControlMaxAge:31536000});
     return res.status(200).json({url:blob.url,pathname:blob.pathname});
-  }catch(e){console.error(e);return res.status(500).json({error:"Image upload failed. Check the Blob store configuration."});}
+  }catch(e){console.error(e);return res.status(500).json({error:"Image upload failed: "+String(e?.message||e).slice(0,220)});}
 }
