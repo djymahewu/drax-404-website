@@ -83,10 +83,10 @@ function renderVideos(){
   box.innerHTML="<div class='grid'><div><label>Video title<input data-video-title='"+i+"' value='"+esc(v.title||"")+"'></label><label>Video URL<input data-video-url='"+i+"' type='url' placeholder='https://youtu.be/… or https://…/clip.mp4' value='"+esc(v.url||"")+"'></label><label>Description (optional)<textarea data-video-description='"+i+"' rows='3'>"+esc(v.description||"")+"</textarea></label><button class='btn danger' data-remove-video='"+i+"' type='button'>Remove video</button></div><div><p class='small'>Preview link</p><p class='muted' style='overflow-wrap:anywhere'>"+esc(v.url||"Add a video URL to preview it on the public site.")+"</p></div></div>";
   root.appendChild(box);
  });
- $("$[data-video-title]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoTitle].title=e.value}});
- $("$[data-video-url]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoUrl].url=e.value}});
- $("$[data-video-description]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoDescription].description=e.value}});
- $("$[data-remove-video]").forEach(function(e){e.onclick=function(){D.videos.splice(+e.dataset.removeVideo,1);renderVideos();status("Video removed. Save changes to publish.",false)}});
+ $("[data-video-title]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoTitle].title=e.value}});
+ $("[data-video-url]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoUrl].url=e.value}});
+ $("[data-video-description]").forEach(function(e){e.oninput=function(){D.videos[+e.dataset.videoDescription].description=e.value}});
+ $("[data-remove-video]").forEach(function(e){e.onclick=function(){D.videos.splice(+e.dataset.removeVideo,1);renderVideos();status("Video removed. Save changes to publish.",false)}});
 }
 $("#addVideo").onclick=function(){D.videos=D.videos||[];if(D.videos.length>=30){status("Maximum 30 video previews.",true);return}D.videos.push({title:"",url:"",description:""});renderVideos()};
 
