@@ -1,0 +1,17 @@
+import { isAdmin, sameOrigin } from "../_lib/auth.js";
+import { loadContent, saveContent } from "../_lib/store.js";
+export default async function handler(req,res){
+  if(!isAdmin(req))return res.status(401).json({error:"Please sign in again."});
+  if(!sameOrigin(req))return res.status(403).json({error:"Request origin rejected."});
+  try{
+    if(req.method==="GET"){res.setHeader("Cache-Control","no-store");return res.status(200).json(await loadContent());}
+    if(req.method==="PUT"){
+      const c=req.body?.content;
+      if(!c||typeof c!=="object"||Array.isArray(c))return res.status(400).json({error:"Invalid content payload."});
+      if(!Array.isArray(c.bio)||!Array.isArray(c.gallery)||!Array.isArray(c.tracks))return res.status(400).json({error:"Biography, gallery and songs must be arrays."});
+      if(c.gallery.length>100||c.tracks.length>50)return res.status(400).json({error:"Too many gallery images or songs."});
+      await saveContent(c);return res.status(200).json({ok:true});
+    }
+    res.setHeader("Allow","GET, PUT");return res.status(405).json({error:"Method not allowed"});
+  }catch(e){console.error(e);return res.status(500).json({error:e.message||"Unable to save content."});}
+}
