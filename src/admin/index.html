@@ -23,7 +23,7 @@
 <script>
 (function(){
 "use strict";
-var D=null,$=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var D=null,$=function(s){return document.querySelector(s)},$=function(s){return Array.from(document.querySelectorAll(s)||[])};
 function message(el,txt,isError){el.textContent=txt;el.className=isError?"status error":"status"}
 async function request(url,opts){var r=await fetch(url,opts||{}),d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||("Request failed ("+r.status+")"));return d}
 function showApp(){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#tabs").classList.remove("hidden");$("#savebar").classList.remove("hidden");render()}
