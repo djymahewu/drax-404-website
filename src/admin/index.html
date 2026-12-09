@@ -1,101 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>DRAX 404 – Admin</title>
-<meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>DRAX 404 · Admin</title>
 <style>
-:root{--bg:#0A0A0B;--panel:#141417;--line:#2a2a31;--ink:#F2F2F5;--mute:#9A9AA6;--a:#2FD3C8;--bad:#ff6b81;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:.8rem 1rem 0}
-h1{font-size:1.1rem;margin:0 0 .6rem;letter-spacing:.02em}h1 b{color:var(--a)}
-.tabs{display:flex;gap:.3rem;overflow-x:auto}
-.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:600;padding:.6rem .8rem;cursor:pointer}
-.tabs button.on{color:var(--ink);border-color:var(--a)}
-main{max-width:46rem;margin:0 auto;padding:1.2rem 1rem 4rem}
-.pn{display:none}.pn.on{display:block}
-h2{font-size:1.3rem;margin:0 0 .3rem}p.h{color:var(--mute);margin:0 0 1.2rem}
-label{display:grid;gap:.3rem;margin-bottom:1rem;font-weight:600;font-size:.95rem}
-input[type=text],textarea{font:inherit;color:var(--ink);background:#0d0d10;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .8rem;width:100%}
-input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
-small{color:var(--mute);font-weight:400}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:1rem;margin-bottom:1rem}
-.trk{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem}
-.cv{width:5.5rem;height:5.5rem;border-radius:.6rem;background:#0d0d10 center/cover;border:1px dashed var(--line)}
-.b{font:inherit;font-weight:700;border:1px solid var(--line);background:#1c1c21;color:var(--ink);border-radius:.6rem;padding:.55rem .9rem;cursor:pointer}
-.b.p{background:var(--a);border-color:var(--a);color:#0A0A0B}.b.d{color:var(--bad)}
-.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
-input[type=file]{color:var(--mute);max-width:100%;font-size:.85rem}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.8rem}
-.gal .card{padding:.6rem;margin:0}.gal img{width:100%;border-radius:.5rem;display:block}
-#st{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:#1c1c21;border:1px solid var(--line);border-radius:.7rem;padding:.6rem .9rem;font-size:.9rem;display:none;z-index:40}
-.warn{color:var(--bad);margin:.2rem 0}.ok{color:var(--a)}
-ol{padding-left:1.2rem;color:var(--mute)}
-</style>
-</head>
-<body>
-<header><h1>DRAX <b>404</b> · Admin</h1>
-<div class="tabs" role="tablist"><button data-t="basics" class="on">Basics</button><button data-t="bio">Bio</button><button data-t="songs">Top songs</button><button data-t="gallery">Gallery</button><button data-t="publish">Publish</button></div></header>
+:root{color-scheme:dark;--bg:#0a0a0b;--panel:#141417;--line:#292930;--ink:#f2f2f5;--muted:#9a9aa6;--a:#2fd3c8;--red:#ff7589;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,textarea{font:inherit}header{position:sticky;top:0;z-index:5;background:#0a0a0bf2;border-bottom:1px solid var(--line);padding:14px max(16px,calc((100vw - 900px)/2))}h1{font-size:18px;margin:0}h1 b{color:var(--a)}main{max-width:900px;margin:auto;padding:22px 16px 110px}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}label{display:grid;gap:6px;margin:0 0 14px;font-size:14px;font-weight:650;color:#d8d8df}input,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0d0d10;color:var(--ink);min-width:0}input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}.btn{border:1px solid var(--line);background:#222229;color:var(--ink);border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.btn.primary{background:var(--a);border-color:var(--a);color:#071111}.btn.danger{color:var(--red)}.tabs{display:flex;gap:6px;overflow:auto;padding-top:12px}.tabs button{flex:none;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:8px 10px;font-weight:700}.tabs button.active{color:white;border-color:var(--a)}.pane{display:none}.pane.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.preview{width:100%;max-height:230px;object-fit:cover;background:#080809;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px}.item{border:1px solid var(--line);background:#101014;border-radius:12px;padding:12px;margin:0 0 12px}.item img{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-bottom:10px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.savebar{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0a0a0bf2;border-top:1px solid var(--line);padding:12px max(16px,calc((100vw - 900px)/2));display:flex;gap:10px;align-items:center}.savebar button{flex:1}.status{font-size:13px;color:var(--muted)}.error{color:var(--red)}.hidden{display:none!important}.login{max-width:420px;margin:10vh auto;padding:22px}.small{font-size:12px;color:var(--muted);font-weight:400}
+</style></head><body>
+<header><h1>DRAX <b>404</b> · Admin dashboard</h1><div class="tabs hidden" id="tabs"><button class="active" data-tab="basics">Basics</button><button data-tab="home">Homepage</button><button data-tab="bio">Biography</button><button data-tab="music">Top songs</button><button data-tab="gallery">Gallery</button><button data-tab="socials">Socials</button></div></header>
 <main>
-<section class="pn on" id="basics"><h2>Basics</h2><p class="h">Links used across the whole site.</p>
-<label>Spotify artist link<input type="text" id="sp" inputmode="url"></label>
-<label>WhatsApp number <small>Country code first, digits only (Eswatini: 268…)</small><input type="text" id="wa" inputmode="numeric"></label></section>
-
-<section class="pn" id="bio"><h2>Biography</h2><p class="h">Shown on the About page. Only write what is true.</p>
-<label>Paragraph 1<textarea id="b1" rows="5"></textarea></label><label>Paragraph 2<textarea id="b2" rows="5"></textarea></label></section>
-
-<section class="pn" id="songs"><h2>Top songs</h2><p class="h">Each song becomes a square tile. Add a 30-second preview file or link to make it play on the site, or a Spotify song link to open the song instead.</p>
-<div id="tl"></div><button class="b p" id="addT">+ Add song</button></section>
-
-<section class="pn" id="gallery"><h2>Gallery</h2><p class="h">Photos keep their original shape. Leave empty to keep the site’s current gallery.</p>
-<label>Add photos<input type="file" id="gf" accept="image/*" multiple></label><div class="gal" id="gl"></div></section>
-
-<section class="pn" id="publish"><h2>Publish</h2><p class="h">Check your changes, then export the file for the site.</p>
-<div class="card" id="chk"></div>
-<div class="row"><button class="b p" id="dl">Download content.json</button><button class="b" id="cp">Copy content</button></div>
-<h2 style="margin-top:1.8rem;font-size:1.05rem">Put it live</h2>
-<ol><li>Download <b>content.json</b>.</li><li>Add it to the website project, in the same folder as <b>index.html</b> (the <b>public</b> folder if you use Next.js).</li><li>Redeploy on Vercel. The site reads the file automatically.</li></ol></section>
-</main>
-<div id="st" role="status"></div>
+<section id="login" class="card login"><h2>Administrator sign in</h2><p class="muted">Sign in to manage the public DRAX 404 website.</p><form id="loginForm"><label>Admin password<input id="password" type="password" autocomplete="current-password" required></label><button class="btn primary" type="submit">Sign in</button></form><p id="loginMessage" class="status" role="status"></p></section>
+<div id="app" class="hidden">
+<section class="pane active" id="basics"><h2>Site basics</h2><p class="muted">Main artist and booking links.</p><div class="card"><label>Spotify artist URL<input id="spotify" type="url"></label><label>WhatsApp number <span class="small">Country code first, digits only (Eswatini: 268…)</span><input id="wa" inputmode="numeric"></label></div></section>
+<section class="pane" id="home"><h2>Homepage images</h2><p class="muted">Upload replacements. Images are stored online and appear on the public website after saving.</p><div class="grid">
+<div class="card"><h3>Hero portrait</h3><img id="heroPreview" class="preview" alt="Homepage portrait preview"><label>Replace homepage portrait<input id="heroFile" type="file" accept="image/*"></label></div>
+<div class="card"><h3>About portrait</h3><img id="aboutPreview" class="preview" alt="About portrait preview"><label>Replace About image<input id="aboutFile" type="file" accept="image/*"></label></div>
+<div class="card"><h3>Release artwork</h3><img id="coverPreview" class="preview" alt="Release artwork preview"><label>Replace release artwork<input id="coverFile" type="file" accept="image/*"></label></div>
+</div></section>
+<section class="pane" id="bio"><h2>Biography</h2><p class="muted">These paragraphs appear on the About page.</p><div class="card"><label>Paragraph 1<textarea id="bio1" rows="5"></textarea></label><label>Paragraph 2<textarea id="bio2" rows="5"></textarea></label></div></section>
+<section class="pane" id="music"><h2>Top songs</h2><p class="muted">Add tracks, upload square covers, and supply a Spotify track link or a preview URL. Songs can be reordered.</p><div id="songsList"></div><button class="btn primary" id="addSong" type="button">+ Add song</button></section>
+<section class="pane" id="gallery"><h2>Gallery</h2><p class="muted">Upload multiple images. Add descriptions, remove images, then save.</p><div class="card"><label>Add gallery photos<input id="galleryFiles" type="file" accept="image/*" multiple></label></div><div id="galleryList" class="grid"></div></section>
+<section class="pane" id="socials"><h2>Social media</h2><p class="muted">Leave a field blank to hide that social link on the public website.</p><div class="card"><label>TikTok profile URL<input id="tiktok" type="url" placeholder="https://www.tiktok.com/@drax404"></label><label>Instagram profile URL<input id="instagram" type="url" placeholder="https://www.instagram.com/"></label></div></section>
+</div></main>
+<div id="savebar" class="savebar hidden"><span id="status" class="status">Ready</span><button id="logout" class="btn" type="button">Log out</button><button id="save" class="btn primary" type="button">Save changes to website</button></div>
 <script>
-var K="drax404-admin-v1",D={spotify:"https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW",wa:"26879259723",bio:["DRAX 404 is an upcoming music artist building a sound and an identity release by release. This site is the home for the music, the visuals and the people who want to work with him.","The catalogue grows on Spotify, where new releases land first. For shows, features and collaborations, use the contact page."],tracks:[],gallery:[]};
-try{var raw=localStorage.getItem(K);if(raw)D=Object.assign(D,JSON.parse(raw))}catch(e){}
-var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))},tt;
-function st(m){var e=$("#st");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},2600)}
-function save(){try{localStorage.setItem(K,JSON.stringify(D));st("Saved on this device")}catch(e){st("Too much data to keep as a draft. Export before closing.")}}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function isSp(u){return/^https:\/\/open\.spotify\.com\/.+/.test(u)}
-$$(".tabs button").forEach(function(b){b.onclick=function(){$$(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});$$(".pn").forEach(function(p){p.classList.toggle("on",p.id===b.dataset.t)});if(b.dataset.t==="publish")check();window.scrollTo(0,0)}});
-function bind(id,fn){var e=$(id);e.oninput=function(){fn(e.value);save()}}
-$("#sp").value=D.spotify;$("#wa").value=D.wa;$("#b1").value=D.bio[0];$("#b2").value=D.bio[1];
-bind("#sp",function(v){D.spotify=v.trim()});bind("#wa",function(v){D.wa=v.replace(/\D/g,"")});bind("#b1",function(v){D.bio[0]=v});bind("#b2",function(v){D.bio[1]=v});
-function pic(file,max,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.8))};i.onerror=function(){st("That image could not be read.")};i.src=r.result};r.readAsDataURL(file)}
-function sq(file,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(i.width,i.height),c=document.createElement("canvas");c.width=c.height=700;c.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,700,700);cb(c.toDataURL("image/jpeg",.8))};i.src=r.result};r.readAsDataURL(file)}
-function tracks(){var L=$("#tl");L.innerHTML="";D.tracks.forEach(function(t,i){var c=document.createElement("div");c.className="card";
-c.innerHTML="<div class='trk'><div class='cv'></div><div><label>Song title<input type='text' class='ti'></label></div></div><label>Cover (square, any photo is cropped)<input type='file' class='cf' accept='image/*'></label><label>Preview audio file <small>MP3, 30 seconds, under 1.5 MB</small><input type='file' class='af' accept='audio/*'></label><label>…or preview link<input type='text' class='pv' inputmode='url' placeholder='https://…'></label><label>Spotify song link <small>(opens if there is no preview)</small><input type='text' class='su' inputmode='url' placeholder='https://open.spotify.com/track/…'></label><p class='ok pr' style='margin:0'></p><div class='row'><button class='b up'>↑</button><button class='b dn'>↓</button><button class='b d rm'>Remove</button></div>";
-var q=function(s){return c.querySelector(s)};if(t.cover)q(".cv").style.backgroundImage="url("+t.cover+")";
-q(".ti").value=t.title||"";q(".pv").value=/^data:/.test(t.preview||"")?"":(t.preview||"");q(".su").value=t.url||"";q(".pr").textContent=/^data:/.test(t.preview||"")?"Audio file added":"";
-q(".ti").oninput=function(){t.title=this.value;save()};q(".pv").oninput=function(){t.preview=this.value.trim();save()};q(".su").oninput=function(){t.url=this.value.trim();save()};
-q(".cf").onchange=function(){if(this.files[0])sq(this.files[0],function(d){t.cover=d;save();tracks()})};
-q(".af").onchange=function(){var f=this.files[0];if(!f)return;if(f.size>1500000){st("File too big. Use a 30-second clip under 1.5 MB.");return}var r=new FileReader();r.onload=function(){t.preview=r.result;save();tracks()};r.readAsDataURL(f)};
-q(".up").onclick=function(){if(i>0){D.tracks.splice(i-1,0,D.tracks.splice(i,1)[0]);save();tracks()}};q(".dn").onclick=function(){if(i<D.tracks.length-1){D.tracks.splice(i+1,0,D.tracks.splice(i,1)[0]);save();tracks()}};
-q(".rm").onclick=function(){if(this.dataset.s){D.tracks.splice(i,1);save();tracks()}else{this.dataset.s=1;this.textContent="Tap again to remove"}};L.appendChild(c)})}
-$("#addT").onclick=function(){D.tracks.push({title:"",cover:"",preview:"",url:""});save();tracks();var l=$("#tl").lastChild;if(l)l.scrollIntoView({behavior:"smooth"})};
-function gal(){var G=$("#gl");G.innerHTML="";D.gallery.forEach(function(g,i){var c=document.createElement("div");c.className="card";c.innerHTML="<img alt=''><label style='margin:.5rem 0'>Description<input type='text'></label><button class='b d' style='width:100%'>Remove</button>";c.querySelector("img").src=g.src;var inp=c.querySelector("input");inp.value=g.alt||"";inp.oninput=function(){g.alt=inp.value;save()};var b=c.querySelector("button");b.onclick=function(){if(b.dataset.s){D.gallery.splice(i,1);save();gal()}else{b.dataset.s=1;b.textContent="Tap again"}};G.appendChild(c)})}
-$("#gf").onchange=function(){var fs=[].slice.call(this.files),n=0;fs.forEach(function(f){pic(f,1400,function(d){D.gallery.push({src:d,alt:"DRAX 404"});if(++n===fs.length){save();gal()}})});this.value=""};
-function out(){var o={spotify:D.spotify,wa:D.wa,bio:D.bio.map(function(s){return s.trim()})};
-o.tracks=D.tracks.filter(function(t){return t.title&&t.cover}).map(function(t){var r={title:esc(t.title.trim()),cover:t.cover};if(t.preview)r.preview=t.preview;if(t.url&&isSp(t.url))r.url=t.url;return r});
-o.gallery=D.gallery.map(function(g){return{src:g.src,alt:esc(g.alt||"DRAX 404")}});if(!o.tracks.length)delete o.tracks;if(!o.gallery.length)delete o.gallery;return JSON.stringify(o)}
-function check(){var w=[],c=$("#chk");if(!isSp(D.spotify))w.push("The Spotify artist link must start with https://open.spotify.com/");if(D.wa.length<8)w.push("The WhatsApp number looks too short.");
-D.tracks.forEach(function(t,i){var n=t.title||("Song "+(i+1));if(!t.title||!t.cover)w.push(n+": needs a title and a cover, or it is left out.");else if(!t.preview&&!(t.url&&isSp(t.url)))w.push(n+": no preview or Spotify link, so tapping it does nothing.");if(t.url&&!isSp(t.url))w.push(n+": the Spotify song link is not valid.")});
-c.innerHTML="";var s=document.createElement("p");s.className="ok";s.style.margin="0 0 .5rem";s.textContent=D.tracks.length+" songs · "+D.gallery.length+" gallery photos · "+Math.round(out().length/1024)+" KB";c.appendChild(s);
-if(!w.length){var k=document.createElement("p");k.className="ok";k.style.margin="0";k.textContent="Everything looks ready.";c.appendChild(k)}w.forEach(function(m){var p=document.createElement("p");p.className="warn";p.textContent="• "+m;c.appendChild(p)});return w}
-$("#dl").onclick=async function(){var w=check();if(!isSp(D.spotify)||D.wa.length<8){st("Fix the Basics first.");return}try{var d=window.claude?await claude.use("downloads"):null;if(!d){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out()],{type:"application/json"}));a.download="content.json";document.body.appendChild(a);a.click();a.remove();st("content.json ready");return}await d.save({filename:"content.json",data:out()});st("content.json ready")}catch(e){if(e&&e.code==="declined")return;st("Download not available here. Use Copy content instead.")}};
-$("#cp").onclick=function(){var t=out();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){st("Copied. Save it as content.json")},function(){st("Copy blocked here. Use Download.")})};
-tracks();gal();
-</script>
-</body>
-</html>
+(function(){
+"use strict";
+var D=null,$=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function message(el,txt,isError){el.textContent=txt;el.className=isError?"status error":"status"}
+async function request(url,opts){var r=await fetch(url,opts||{}),d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||("Request failed ("+r.status+")"));return d}
+function showApp(){$("#login").classList.add("hidden");$("#app").classList.remove("hidden");$("#tabs").classList.remove("hidden");$("#savebar").classList.remove("hidden");render()}
+function showLogin(){$("#login").classList.remove("hidden");$("#app").classList.add("hidden");$("#tabs").classList.add("hidden");$("#savebar").classList.add("hidden")}
+async function load(){try{D=await request("/api/admin/content");showApp()}catch(e){showLogin();message($("#loginMessage"),e.message,true)}}
+$("#loginForm").onsubmit=async function(e){e.preventDefault();message($("#loginMessage"),"Signing in…",false);try{await request("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("#password").value})});$("#password").value="";await load()}catch(err){message($("#loginMessage"),err.message,true)}};
+$$("[data-tab]").forEach(function(b){b.onclick=function(){$$("[data-tab]").forEach(function(x){x.classList.toggle("active",x===b)});$$(".pane").forEach(function(p){p.classList.toggle("active",p.id===b.dataset.tab)});window.scrollTo(0,0)}});
+function esc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function compress(file){return new Promise(function(resolve,reject){var rd=new FileReader();rd.onerror=reject;rd.onload=function(){var im=new Image();im.onerror=reject;im.onload=function(){var scale=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.82))};im.src=rd.result};rd.readAsDataURL(file)})}
+async function upload(file){var dataUrl=await compress(file);var d=await request("/api/admin/upload",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dataUrl:dataUrl,filename:file.name})});return d.url}
+function status(t,err){message($("#status"),t,!!err)}
+function render(){
+$("#spotify").value=D.spotify||"";$("#wa").value=D.wa||"";$("#bio1").value=(D.bio&&D.bio[0])||"";$("#bio2").value=(D.bio&&D.bio[1])||"";
+$("#tiktok").value=(D.socials&&D.socials.tiktok)||"";$("#instagram").value=(D.socials&&D.socials.instagram)||"";
+D.images=D.images||{};["hero","about","cover"].forEach(function(k){var el=$("#"+k+"Preview");el.src=D.images[k]||"";el.style.display=D.images[k]?"block":"none"});
+renderSongs();renderGallery();status("Connected. Changes are saved when you press Save.",false)
+}
+async function uploadHome(key,file){if(!file)return;status("Uploading "+key+" image…");try{D.images=D.images||{};D.images[key]=await upload(file);render();status("Image uploaded. Save changes to publish it.",false)}catch(e){status(e.message,true)}}
+["hero","about","cover"].forEach(function(k){$("#"+k+"File").onchange=function(){uploadHome(k,this.files[0]);this.value=""}});
+function renderSongs(){var root=$("#songsList");root.innerHTML="";(D.tracks||[]).forEach(function(t,i){var box=document.createElement("div");box.className="item";box.innerHTML="<div class='grid'><div><img class='song-cover' alt='Song cover' src='"+esc(t.cover||"")+"'><label>Cover image<input type='file' accept='image/*' data-cover='"+i+"'></label></div><div><label>Song title<input data-title='"+i+"' value='"+esc(t.title||"")+"'></label><label>Preview URL (optional)<input data-preview='"+i+"' type='url' value='"+esc(t.preview||"")+"'></label><label>Spotify track URL<input data-url='"+i+"' type='url' value='"+esc(t.url||"")+"'></label><div class='row'><button class='btn' data-up='"+i+"' type='button'>Move up</button><button class='btn' data-down='"+i+"' type='button'>Move down</button><button class='btn danger' data-remove-song='"+i+"' type='button'>Remove</button></div></div></div>";root.appendChild(box)});
+$$("[data-title]").forEach(function(e){e.oninput=function(){D.tracks[+e.dataset.title].title=e.value}});
+$$("[data-preview]").forEach(function(e){e.oninput=function(){D.tracks[+e.dataset.preview].preview=e.value}});
+$$("[data-url]").forEach(function(e){e.oninput=function(){D.tracks[+e.dataset.url].url=e.value}});
+$$("[data-cover]").forEach(function(e){e.onchange=async function(){var i=+e.dataset.cover;try{status("Uploading song cover…");D.tracks[i].cover=await upload(e.files[0]);renderSongs();status("Cover uploaded. Save to publish.",false)}catch(err){status(err.message,true)}}});
+$$("[data-up]").forEach(function(e){e.onclick=function(){var i=+e.dataset.up;if(i>0){var x=D.tracks.splice(i,1)[0];D.tracks.splice(i-1,0,x);renderSongs()}}});
+$$("[data-down]").forEach(function(e){e.onclick=function(){var i=+e.dataset.down;if(i<D.tracks.length-1){var x=D.tracks.splice(i,1)[0];D.tracks.splice(i+1,0,x);renderSongs()}}});
+$$("[data-remove-song]").forEach(function(e){e.onclick=function(){D.tracks.splice(+e.dataset.removeSong,1);renderSongs()}});
+}
+$("#addSong").onclick=function(){D.tracks=D.tracks||[];D.tracks.push({title:"",cover:"",preview:"",url:""});renderSongs()};
+function renderGallery(){var root=$("#galleryList");root.innerHTML="";(D.gallery||[]).forEach(function(g,i){var box=document.createElement("div");box.className="item";box.innerHTML="<img alt='' src='"+esc(g.src)+"'><label>Description<input data-alt='"+i+"' value='"+esc(g.alt||"")+"'></label><button class='btn danger' data-remove-gallery='"+i+"' type='button'>Remove image</button>";root.appendChild(box)});
+$$("[data-alt]").forEach(function(e){e.oninput=function(){D.gallery[+e.dataset.alt].alt=e.value}});
+$$("[data-remove-gallery]").forEach(function(e){e.onclick=function(){D.gallery.splice(+e.dataset.removeGallery,1);renderGallery()}});
+}
+$("#galleryFiles").onchange=async function(){var files=Array.prototype.slice.call(this.files||[]);this.value="";for(var i=0;i<files.length;i++){try{status("Uploading gallery image "+(i+1)+" of "+files.length+"…");var url=await upload(files[i]);D.gallery=D.gallery||[];D.gallery.push({src:url,alt:"DRAX 404"});}catch(e){status(e.message,true);return}}renderGallery();status("Gallery uploads complete. Save to publish.",false)};
+$("#save").onclick=async function(){D.spotify=$("#spotify").value.trim();D.wa=$("#wa").value.replace(/\D/g,"");D.bio=[$("#bio1").value.trim(),$("#bio2").value.trim()];D.socials={tiktok:$("#tiktok").value.trim(),instagram:$("#instagram").value.trim()};status("Publishing changes…");try{await request("/api/admin/content",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:D})});status("Published. The public website now uses your saved content.",false)}catch(e){status(e.message,true)}};
+$("#logout").onclick=async function(){try{await request("/api/admin/logout",{method:"POST"})}catch(e){}showLogin();message($("#loginMessage"),"Signed out.",false)};
+load();
+})();
+</script></body></html>
