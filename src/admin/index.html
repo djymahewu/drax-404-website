@@ -3,6 +3,26 @@
 <style>
 :root{color-scheme:dark;--bg:#0a0a0b;--panel:#141417;--line:#292930;--ink:#f2f2f5;--muted:#9a9aa6;--a:#2fd3c8;--red:#ff7589;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,textarea{font:inherit}header{position:sticky;top:0;z-index:5;background:#0a0a0bf2;border-bottom:1px solid var(--line);padding:14px max(16px,calc((100vw - 900px)/2))}h1{font-size:18px;margin:0}h1 b{color:var(--a)}main{max-width:900px;margin:auto;padding:22px 16px 110px}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}label{display:grid;gap:6px;margin:0 0 14px;font-size:14px;font-weight:650;color:#d8d8df}input,textarea{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0d0d10;color:var(--ink);min-width:0}input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}.btn{border:1px solid var(--line);background:#222229;color:var(--ink);border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.btn.primary{background:var(--a);border-color:var(--a);color:#071111}.btn.danger{color:var(--red)}.tabs{display:flex;gap:6px;overflow:auto;padding-top:12px}.tabs button{flex:none;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:8px 10px;font-weight:700}.tabs button.active{color:white;border-color:var(--a)}.pane{display:none}.pane.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.preview{width:100%;max-height:230px;object-fit:cover;background:#080809;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px}.item{border:1px solid var(--line);background:#101014;border-radius:12px;padding:12px;margin:0 0 12px}.item img{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-bottom:10px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.savebar{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0a0a0bf2;border-top:1px solid var(--line);padding:12px max(16px,calc((100vw - 900px)/2));display:flex;gap:10px;align-items:center}.savebar button{flex:1}.status{font-size:13px;color:var(--muted)}.error{color:var(--red)}.hidden{display:none!important}.login{max-width:420px;margin:10vh auto;padding:22px}.small{font-size:12px;color:var(--muted);font-weight:400}
+
+/* Desktop dashboard layout */
+@media (min-width:900px){
+  header{padding:18px max(32px,calc((100vw - 1160px)/2))}
+  header h1{font-size:21px}
+  .tabs{gap:12px;padding-top:16px}
+  .tabs button{padding:10px 14px;font-size:14px}
+  main{max-width:1160px;padding:34px 32px 130px}
+  .card{padding:22px;margin-bottom:18px;border-radius:16px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .item{padding:18px;border-radius:14px}
+  .item img{max-height:240px}
+  .savebar{padding:14px max(32px,calc((100vw - 1160px)/2))}
+  .savebar button{flex:0 0 auto;min-width:170px}
+  .savebar .status{flex:1}
+}
+@media (min-width:1400px){
+  main{max-width:1280px}
+}
+
 </style></head><body>
 <header><h1>DRAX <b>404</b> · Admin dashboard</h1><div class="tabs hidden" id="tabs"><button class="active" data-tab="basics">Basics</button><button data-tab="home">Homepage</button><button data-tab="bio">Biography</button><button data-tab="music">Top songs</button><button data-tab="gallery">Gallery</button><button data-tab="socials">Socials</button></div></header>
 <main>
