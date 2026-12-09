@@ -157,6 +157,7 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
     </div>
     <div class="photo"><img data-img="hero" alt="DRAX 404 – replace with artist photograph"></div>
   </div>
+  <section id="home-photo-section" style="margin:2rem 0;display:none"><h2 style="font-size:1.3rem">Photos</h2><div id="home-photo-strip" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem"></div></section>
   <div class="rel glass">
     <div class="art"><img data-img="cover" alt="Latest release artwork"></div>
     <div><span class="tag">Latest release</span><h3>Stream the latest on Spotify</h3><p class="p2">Every new single and project from DRAX 404 appears on Spotify first.</p><a class="btn p" data-sp href="#" target="_blank" rel="noopener">Open on Spotify</a></div>
@@ -236,6 +237,7 @@ $$("[data-img]").forEach(function(e){e.src=IMG[e.dataset.img]});
 $$("[data-sp]").forEach(function(e){e.href=SPOTIFY});
 $$("[data-wa]").forEach(function(e){e.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hi DRAX 404, I found you through your website.")});var socials=S.socials||{};function addSocial(box,href,host,label){if(!box||!href)return;try{var u=new URL(href);if(u.protocol!=="https:"||(u.hostname!==host&&!u.hostname.endsWith("."+host)))return;var a=document.createElement("a");a.className="btn";a.href=u.href;a.target="_blank";a.rel="noopener";a.textContent=label;box.appendChild(a)}catch(e){}}var sc=$("#social-links"),sf=$("#social-footer");addSocial(sc,socials.tiktok,"tiktok.com","TikTok");addSocial(sc,socials.instagram,"instagram.com","Instagram");addSocial(sf,socials.tiktok,"tiktok.com","TikTok");addSocial(sf,socials.instagram,"instagram.com","Instagram");
 if(S.bio){["b1","b2"].forEach(function(id,i){if(S.bio[i])$("#"+id).textContent=S.bio[i]})}
+var homePhotos=Array.isArray(S.images&&S.images.homepage)?S.images.homepage:[];if(homePhotos.length){var hs=$("#home-photo-section"),hr=$("#home-photo-strip");hs.style.display="block";homePhotos.forEach(function(src,i){var im=document.createElement("img");im.src=src;im.alt="DRAX 404 homepage photo "+(i+1);im.loading="lazy";im.style.cssText="width:100%;height:190px;object-fit:cover;border-radius:12px;border:1px solid var(--line)";hr.appendChild(im)})}
 var mas=$("#mas");GAL.forEach(function(g,i){var b=document.createElement("button");b.setAttribute("aria-label","Open image "+(i+1));b.innerHTML="<img loading='lazy' src='"+g.src+"' alt='"+g.alt+"'>";b.onclick=function(){openLb(i)};b.style.animationDelay=i*90+"ms";mas.appendChild(b)});
 var cur=0,lb=$("#lb"),li=$("img",lb);
 function openLb(i){cur=(i+GAL.length)%GAL.length;li.src=GAL[cur].src;li.alt=GAL[cur].alt;lb.classList.add("on")}
