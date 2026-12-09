@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DRAX 404 – Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0A0A0B;--panel:#141417;--line:#2a2a31;--ink:#F2F2F5;--mute:#9A9AA6;--a:#2FD3C8;--bad:#ff6b81;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:.8rem 1rem 0}
+h1{font-size:1.1rem;margin:0 0 .6rem;letter-spacing:.02em}h1 b{color:var(--a)}
+.tabs{display:flex;gap:.3rem;overflow-x:auto}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:inherit;font-weight:600;padding:.6rem .8rem;cursor:pointer}
+.tabs button.on{color:var(--ink);border-color:var(--a)}
+main{max-width:46rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+.pn{display:none}.pn.on{display:block}
+h2{font-size:1.3rem;margin:0 0 .3rem}p.h{color:var(--mute);margin:0 0 1.2rem}
+label{display:grid;gap:.3rem;margin-bottom:1rem;font-weight:600;font-size:.95rem}
+input[type=text],textarea{font:inherit;color:var(--ink);background:#0d0d10;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .8rem;width:100%}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+small{color:var(--mute);font-weight:400}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.9rem;padding:1rem;margin-bottom:1rem}
+.trk{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem}
+.cv{width:5.5rem;height:5.5rem;border-radius:.6rem;background:#0d0d10 center/cover;border:1px dashed var(--line)}
+.b{font:inherit;font-weight:700;border:1px solid var(--line);background:#1c1c21;color:var(--ink);border-radius:.6rem;padding:.55rem .9rem;cursor:pointer}
+.b.p{background:var(--a);border-color:var(--a);color:#0A0A0B}.b.d{color:var(--bad)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem}
+input[type=file]{color:var(--mute);max-width:100%;font-size:.85rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.8rem}
+.gal .card{padding:.6rem;margin:0}.gal img{width:100%;border-radius:.5rem;display:block}
+#st{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:#1c1c21;border:1px solid var(--line);border-radius:.7rem;padding:.6rem .9rem;font-size:.9rem;display:none;z-index:40}
+.warn{color:var(--bad);margin:.2rem 0}.ok{color:var(--a)}
+ol{padding-left:1.2rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<header><h1>DRAX <b>404</b> · Admin</h1>
+<div class="tabs" role="tablist"><button data-t="basics" class="on">Basics</button><button data-t="bio">Bio</button><button data-t="songs">Top songs</button><button data-t="gallery">Gallery</button><button data-t="publish">Publish</button></div></header>
+<main>
+<section class="pn on" id="basics"><h2>Basics</h2><p class="h">Links used across the whole site.</p>
+<label>Spotify artist link<input type="text" id="sp" inputmode="url"></label>
+<label>WhatsApp number <small>Country code first, digits only (Eswatini: 268…)</small><input type="text" id="wa" inputmode="numeric"></label></section>
+
+<section class="pn" id="bio"><h2>Biography</h2><p class="h">Shown on the About page. Only write what is true.</p>
+<label>Paragraph 1<textarea id="b1" rows="5"></textarea></label><label>Paragraph 2<textarea id="b2" rows="5"></textarea></label></section>
+
+<section class="pn" id="songs"><h2>Top songs</h2><p class="h">Each song becomes a square tile. Add a 30-second preview file or link to make it play on the site, or a Spotify song link to open the song instead.</p>
+<div id="tl"></div><button class="b p" id="addT">+ Add song</button></section>
+
+<section class="pn" id="gallery"><h2>Gallery</h2><p class="h">Photos keep their original shape. Leave empty to keep the site’s current gallery.</p>
+<label>Add photos<input type="file" id="gf" accept="image/*" multiple></label><div class="gal" id="gl"></div></section>
+
+<section class="pn" id="publish"><h2>Publish</h2><p class="h">Check your changes, then export the file for the site.</p>
+<div class="card" id="chk"></div>
+<div class="row"><button class="b p" id="dl">Download content.json</button><button class="b" id="cp">Copy content</button></div>
+<h2 style="margin-top:1.8rem;font-size:1.05rem">Put it live</h2>
+<ol><li>Download <b>content.json</b>.</li><li>Add it to the website project, in the same folder as <b>index.html</b> (the <b>public</b> folder if you use Next.js).</li><li>Redeploy on Vercel. The site reads the file automatically.</li></ol></section>
+</main>
+<div id="st" role="status"></div>
+<script>
+var K="drax404-admin-v1",D={spotify:"https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW",wa:"26879259723",bio:["DRAX 404 is an upcoming music artist building a sound and an identity release by release. This site is the home for the music, the visuals and the people who want to work with him.","The catalogue grows on Spotify, where new releases land first. For shows, features and collaborations, use the contact page."],tracks:[],gallery:[]};
+try{var raw=localStorage.getItem(K);if(raw)D=Object.assign(D,JSON.parse(raw))}catch(e){}
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))},tt;
+function st(m){var e=$("#st");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(function(){e.style.display="none"},2600)}
+function save(){try{localStorage.setItem(K,JSON.stringify(D));st("Saved on this device")}catch(e){st("Too much data to keep as a draft. Export before closing.")}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function isSp(u){return/^https:\/\/open\.spotify\.com\/.+/.test(u)}
+$$(".tabs button").forEach(function(b){b.onclick=function(){$$(".tabs button").forEach(function(x){x.classList.toggle("on",x===b)});$$(".pn").forEach(function(p){p.classList.toggle("on",p.id===b.dataset.t)});if(b.dataset.t==="publish")check();window.scrollTo(0,0)}});
+function bind(id,fn){var e=$(id);e.oninput=function(){fn(e.value);save()}}
+$("#sp").value=D.spotify;$("#wa").value=D.wa;$("#b1").value=D.bio[0];$("#b2").value=D.bio[1];
+bind("#sp",function(v){D.spotify=v.trim()});bind("#wa",function(v){D.wa=v.replace(/\D/g,"")});bind("#b1",function(v){D.bio[0]=v});bind("#b2",function(v){D.bio[1]=v});
+function pic(file,max,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.8))};i.onerror=function(){st("That image could not be read.")};i.src=r.result};r.readAsDataURL(file)}
+function sq(file,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(i.width,i.height),c=document.createElement("canvas");c.width=c.height=700;c.getContext("2d").drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,700,700);cb(c.toDataURL("image/jpeg",.8))};i.src=r.result};r.readAsDataURL(file)}
+function tracks(){var L=$("#tl");L.innerHTML="";D.tracks.forEach(function(t,i){var c=document.createElement("div");c.className="card";
+c.innerHTML="<div class='trk'><div class='cv'></div><div><label>Song title<input type='text' class='ti'></label></div></div><label>Cover (square, any photo is cropped)<input type='file' class='cf' accept='image/*'></label><label>Preview audio file <small>MP3, 30 seconds, under 1.5 MB</small><input type='file' class='af' accept='audio/*'></label><label>…or preview link<input type='text' class='pv' inputmode='url' placeholder='https://…'></label><label>Spotify song link <small>(opens if there is no preview)</small><input type='text' class='su' inputmode='url' placeholder='https://open.spotify.com/track/…'></label><p class='ok pr' style='margin:0'></p><div class='row'><button class='b up'>↑</button><button class='b dn'>↓</button><button class='b d rm'>Remove</button></div>";
+var q=function(s){return c.querySelector(s)};if(t.cover)q(".cv").style.backgroundImage="url("+t.cover+")";
+q(".ti").value=t.title||"";q(".pv").value=/^data:/.test(t.preview||"")?"":(t.preview||"");q(".su").value=t.url||"";q(".pr").textContent=/^data:/.test(t.preview||"")?"Audio file added":"";
+q(".ti").oninput=function(){t.title=this.value;save()};q(".pv").oninput=function(){t.preview=this.value.trim();save()};q(".su").oninput=function(){t.url=this.value.trim();save()};
+q(".cf").onchange=function(){if(this.files[0])sq(this.files[0],function(d){t.cover=d;save();tracks()})};
+q(".af").onchange=function(){var f=this.files[0];if(!f)return;if(f.size>1500000){st("File too big. Use a 30-second clip under 1.5 MB.");return}var r=new FileReader();r.onload=function(){t.preview=r.result;save();tracks()};r.readAsDataURL(f)};
+q(".up").onclick=function(){if(i>0){D.tracks.splice(i-1,0,D.tracks.splice(i,1)[0]);save();tracks()}};q(".dn").onclick=function(){if(i<D.tracks.length-1){D.tracks.splice(i+1,0,D.tracks.splice(i,1)[0]);save();tracks()}};
+q(".rm").onclick=function(){if(this.dataset.s){D.tracks.splice(i,1);save();tracks()}else{this.dataset.s=1;this.textContent="Tap again to remove"}};L.appendChild(c)})}
+$("#addT").onclick=function(){D.tracks.push({title:"",cover:"",preview:"",url:""});save();tracks();var l=$("#tl").lastChild;if(l)l.scrollIntoView({behavior:"smooth"})};
+function gal(){var G=$("#gl");G.innerHTML="";D.gallery.forEach(function(g,i){var c=document.createElement("div");c.className="card";c.innerHTML="<img alt=''><label style='margin:.5rem 0'>Description<input type='text'></label><button class='b d' style='width:100%'>Remove</button>";c.querySelector("img").src=g.src;var inp=c.querySelector("input");inp.value=g.alt||"";inp.oninput=function(){g.alt=inp.value;save()};var b=c.querySelector("button");b.onclick=function(){if(b.dataset.s){D.gallery.splice(i,1);save();gal()}else{b.dataset.s=1;b.textContent="Tap again"}};G.appendChild(c)})}
+$("#gf").onchange=function(){var fs=[].slice.call(this.files),n=0;fs.forEach(function(f){pic(f,1400,function(d){D.gallery.push({src:d,alt:"DRAX 404"});if(++n===fs.length){save();gal()}})});this.value=""};
+function out(){var o={spotify:D.spotify,wa:D.wa,bio:D.bio.map(function(s){return s.trim()})};
+o.tracks=D.tracks.filter(function(t){return t.title&&t.cover}).map(function(t){var r={title:esc(t.title.trim()),cover:t.cover};if(t.preview)r.preview=t.preview;if(t.url&&isSp(t.url))r.url=t.url;return r});
+o.gallery=D.gallery.map(function(g){return{src:g.src,alt:esc(g.alt||"DRAX 404")}});if(!o.tracks.length)delete o.tracks;if(!o.gallery.length)delete o.gallery;return JSON.stringify(o)}
+function check(){var w=[],c=$("#chk");if(!isSp(D.spotify))w.push("The Spotify artist link must start with https://open.spotify.com/");if(D.wa.length<8)w.push("The WhatsApp number looks too short.");
+D.tracks.forEach(function(t,i){var n=t.title||("Song "+(i+1));if(!t.title||!t.cover)w.push(n+": needs a title and a cover, or it is left out.");else if(!t.preview&&!(t.url&&isSp(t.url)))w.push(n+": no preview or Spotify link, so tapping it does nothing.");if(t.url&&!isSp(t.url))w.push(n+": the Spotify song link is not valid.")});
+c.innerHTML="";var s=document.createElement("p");s.className="ok";s.style.margin="0 0 .5rem";s.textContent=D.tracks.length+" songs · "+D.gallery.length+" gallery photos · "+Math.round(out().length/1024)+" KB";c.appendChild(s);
+if(!w.length){var k=document.createElement("p");k.className="ok";k.style.margin="0";k.textContent="Everything looks ready.";c.appendChild(k)}w.forEach(function(m){var p=document.createElement("p");p.className="warn";p.textContent="• "+m;c.appendChild(p)});return w}
+$("#dl").onclick=async function(){var w=check();if(!isSp(D.spotify)||D.wa.length<8){st("Fix the Basics first.");return}try{var d=window.claude?await claude.use("downloads"):null;if(!d){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out()],{type:"application/json"}));a.download="content.json";document.body.appendChild(a);a.click();a.remove();st("content.json ready");return}await d.save({filename:"content.json",data:out()});st("content.json ready")}catch(e){if(e&&e.code==="declined")return;st("Download not available here. Use Copy content instead.")}};
+$("#cp").onclick=function(){var t=out();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){st("Copied. Save it as content.json")},function(){st("Copy blocked here. Use Download.")})};
+tracks();gal();
+</script>
+</body>
+</html>
