@@ -1,16 +1,25 @@
 {
-  "spotify":"https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW",
-  "wa":"26879259723",
-  "bio":[
+  "spotify": "https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW",
+  "wa": "26879259723",
+  "bio": [
     "DRAX 404 is an upcoming music artist building a sound and an identity release by release. This site is the home for the music, the visuals and the people who want to work with him.",
     "The catalogue grows on Spotify, where new releases land first. For shows, features and collaborations, use the contact page."
   ],
-  "images":{
-    "hero":"https://drax404-mdlulisakhile273-6766.vercel.app/drax.jpg",
-    "about":"https://drax404-mdlulisakhile273-6766.vercel.app/drax.jpg",
-    "cover":""
+  "images": {
+    "hero": "https://drax404-mdlulisakhile273-6766.vercel.app/drax.jpg",
+    "about": "https://drax404-mdlulisakhile273-6766.vercel.app/drax.jpg",
+    "cover": ""
   },
-  "socials":{"tiktok":"","instagram":""},
-  "tracks":[],
-  "gallery":[{"src":"https://drax404-mdlulisakhile273-6766.vercel.app/drax.jpg","alt":"DRAX 404 portrait"}]
+  "socials": {
+    "tiktok": "",
+    "instagram": ""
+  },
+  "tracks": [],
+  "gallery": [
+    {
+      "src": "https://drax404-mdlulisakhile273-6766.vercel.app/drax.jpg",
+      "alt": "DRAX 404 portrait"
+    }
+  ],
+  "videos": []
 }
