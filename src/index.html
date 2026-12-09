@@ -319,7 +319,7 @@ downloads.forEach(function(track){
  if(!track||!track.title)return;
  var card=document.createElement("article");card.className="download-card";
  var matchedCover=(Array.isArray(S.tracks)?S.tracks:[]).find(function(song){return song&&song.title&&song.title.trim().toLowerCase()===track.title.trim().toLowerCase()&&(song.cover||song.image)});
-var coverSrc=matchedCover&&(matchedCover.cover||matchedCover.image);
+var coverSrc=track.cover||(matchedCover&&(matchedCover.cover||matchedCover.image));
 if(coverSrc){var image=document.createElement("img");image.src=coverSrc;image.alt=track.title+" cover";image.loading="lazy";card.appendChild(image)}else{var art=document.createElement("div");art.className="download-art-placeholder";art.setAttribute("aria-hidden","true");art.textContent="♪";card.appendChild(art)}
  var body=document.createElement("div");body.style.minWidth="0";
  var title=document.createElement("h3");title.textContent=track.title;body.appendChild(title);
