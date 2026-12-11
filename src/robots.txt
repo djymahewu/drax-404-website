@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+
+Sitemap: https://drax-404-website.vercel.app/sitemap.xml
