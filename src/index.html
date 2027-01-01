@@ -362,26 +362,26 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 #featured-single-widget .fs-copy{min-width:0}
 #featured-single-widget .fs-title{font:800 11px/1.3 var(--d,Arial);margin:0 0 3px;overflow-wrap:anywhere}
 #featured-single-widget .fs-artist{font-size:10px;color:var(--mute);margin:0 0 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#featured-single-widget .fs-link{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:30px;background:var(--a);color:#071111;text-decoration:none;font-size:10px;font-weight:800}
+#featured-single-widget .fs-link{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:30px;background:var(--a);color:#071111;text-decoration:none;font-size:10px;font-weight:800}#featured-single-widget .fs-audio{display:block;width:calc(100% - 18px);height:30px;margin:0 9px 9px;accent-color:var(--a)}#featured-single-widget .fs-audio[hidden]{display:none}
 @media(max-width:520px){#featured-single-widget{left:8px;bottom:8px;width:174px;min-width:0;border-radius:10px}#featured-single-widget .fs-head{font-size:8px;padding:5px 7px}#featured-single-widget .fs-body{grid-template-columns:48px minmax(0,1fr);gap:7px;padding:0 7px 7px}#featured-single-widget .fs-cover{width:48px;height:48px}#featured-single-widget .fs-title{font-size:10px}#featured-single-widget .fs-artist{font-size:9px}#featured-single-widget .fs-link{font-size:9px;padding:4px 8px}}
 @media(prefers-reduced-motion:reduce){#featured-single-widget{scroll-behavior:auto}}
 </style>
 <aside id="featured-single-widget" aria-label="Featured DRAX 404 single">
  <div class="fs-head"><span id="fs-label">FEATURED SINGLE</span><button class="fs-close" type="button" aria-label="Hide featured single">×</button></div>
- <div class="fs-body"><img class="fs-cover" id="fs-cover" alt="Featured single artwork"><div class="fs-copy"><h3 class="fs-title" id="fs-title"></h3><p class="fs-artist" id="fs-artist"></p><a class="fs-link" id="fs-link" href="#" target="_blank" rel="noopener">Listen now</a></div></div>
+ <div class="fs-body"><img class="fs-cover" id="fs-cover" alt="Featured single artwork"><div class="fs-copy"><h3 class="fs-title" id="fs-title"></h3><p class="fs-artist" id="fs-artist"></p><a class="fs-link" id="fs-link" href="#" target="_blank" rel="noopener">Open release</a></div></div><audio class="fs-audio" id="fs-audio" controls preload="none" hidden></audio>
 </aside>
 <script>
 (function(){
  function init(){
  var box=document.getElementById("featured-single-widget"),data=(window.SITE||{}).featuredSingle||{};
  if(!box||data.enabled===false||data.floating===false)return;
- var title=String(data.title||"Featured release").trim(),label=String(data.label||"FEATURED SINGLE").trim(),artist=String(data.artist||"DRAX 404").trim(),url=String(data.url||"https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW").trim(),cover=String(data.cover||"").trim();
+ var title=String(data.title||"Featured release").trim(),label=String(data.label||"FEATURED SINGLE").trim(),artist=String(data.artist||"DRAX 404").trim(),url=String(data.url||"https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW").trim(),cover=String(data.cover||"").trim(),audioUrl=String(data.audioUrl||"").trim();
  try{var u=new URL(url);if(u.protocol!=="https:"&&u.protocol!=="http:")throw new Error();}catch(e){url="https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW"}
  document.getElementById("fs-label").textContent=label||"FEATURED SINGLE";
  document.getElementById("fs-title").textContent=title;
  document.getElementById("fs-artist").textContent=artist;
  document.getElementById("fs-link").href=url;
- var img=document.getElementById("fs-cover");img.src=cover||((window.SITE||{}).images||{}).cover||"";
+ var audio=document.getElementById("fs-audio");if(audioUrl){try{var au=new URL(audioUrl);if(au.protocol==="https:"||au.protocol==="http:"){audio.src=au.href;audio.hidden=false}}catch(e){}}var img=document.getElementById("fs-cover");img.src=cover||((window.SITE||{}).images||{}).cover||"";
  img.alt=(title||"Featured single")+" artwork";if(!img.src)img.style.display="none";
  box.classList.add("on");
  var close=box.querySelector(".fs-close"),head=box.querySelector(".fs-head"),drag=false,sx=0,sy=0,ox=0,oy=0;
