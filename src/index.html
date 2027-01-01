@@ -372,6 +372,7 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 </aside>
 <script>
 (function(){
+ function init(){
  var box=document.getElementById("featured-single-widget"),data=(window.SITE||{}).featuredSingle||{};
  if(!box||data.enabled===false||data.floating===false)return;
  var title=String(data.title||"Featured release").trim(),label=String(data.label||"FEATURED SINGLE").trim(),artist=String(data.artist||"DRAX 404").trim(),url=String(data.url||"https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW").trim(),cover=String(data.cover||"").trim();
@@ -388,6 +389,8 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
  head.addEventListener("pointerdown",function(e){if(e.target===close)return;drag=true;var r=box.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;box.style.left=ox+"px";box.style.top=oy+"px";box.style.right="auto";box.style.bottom="auto";head.setPointerCapture(e.pointerId)});
  head.addEventListener("pointermove",function(e){if(!drag)return;var x=Math.max(0,Math.min(innerWidth-box.offsetWidth,ox+e.clientX-sx)),y=Math.max(0,Math.min(innerHeight-box.offsetHeight,oy+e.clientY-sy));box.style.left=x+"px";box.style.top=y+"px"});
  function end(){drag=false}head.addEventListener("pointerup",end);head.addEventListener("pointercancel",end);
+ }
+ if(window.SITE)init();else window.addEventListener("sitecontentready",init,{once:true});
 })();
 </script>
 
@@ -530,7 +533,7 @@ var W=["New music.","New visuals.","Live bookings."],w=0;function rw(){$("#rot")
 $$(".photo").forEach(function(p){p.addEventListener("pointermove",function(ev){var r=p.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;p.style.transform="perspective(900px) rotateY("+x*12+"deg) rotateX("+(-y*12)+"deg)"});p.addEventListener("pointerleave",function(){p.style.transform=""})})})();
 setTimeout(function(){$("#load").classList.add("off")},700);
 }
-fetch("/api/content",{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject()}).catch(function(){return fetch("/content.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}})}).catch(function(){return{}}).then(function(d){window.SITE=d||{};boot()});
+fetch("/api/content",{cache:"no-store"}).then(function(r){return r.ok?r.json():Promise.reject()}).catch(function(){return fetch("/content.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{}})}).catch(function(){return{}}).then(function(d){window.SITE=d||{};boot();window.dispatchEvent(new Event("sitecontentready"))});
 </script>
 <script>
 /* Lightweight canvas fireworks: decorative particle bursts, no external assets. */
