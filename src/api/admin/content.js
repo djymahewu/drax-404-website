@@ -10,6 +10,12 @@ export default async function handler(req,res){
       if(!c||typeof c!=="object"||Array.isArray(c))return res.status(400).json({error:"Invalid content payload."});
       if(!Array.isArray(c.bio)||!Array.isArray(c.gallery)||!Array.isArray(c.tracks))return res.status(400).json({error:"Biography, gallery and songs must be arrays."});
       if(c.videos===undefined)c.videos=[];
+      if(c.featuredSingle!==undefined){
+        const f=c.featuredSingle;
+        if(!f||typeof f!=="object"||Array.isArray(f)||typeof f.enabled!=="boolean"||typeof f.floating!=="boolean"||typeof f.label!=="string"||typeof f.title!=="string"||typeof f.artist!=="string"||typeof f.cover!=="string"||typeof f.url!=="string"||f.label.length>40||f.title.length>120||f.artist.length>120||f.cover.length>2000||f.url.length>2000)return res.status(400).json({error:"Featured single details are invalid or too long."});
+        if(f.url){try{const u=new URL(f.url);if(u.protocol!=="https:"&&u.protocol!=="http:")throw new Error();}catch(e){return res.status(400).json({error:"Featured single link must be a valid http or https URL."});}}
+        if(f.cover){try{const u=new URL(f.cover);if(u.protocol!=="https:"&&u.protocol!=="http:")throw new Error();}catch(e){return res.status(400).json({error:"Featured cover must be a valid image URL."});}}
+      }
       if(c.events===undefined)c.events=[];
       if(c.downloads===undefined)c.downloads=[];
       if(!Array.isArray(c.downloads)||c.downloads.length>50)return res.status(400).json({error:"Downloads must be an array with no more than 50 tracks."});
