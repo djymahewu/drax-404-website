@@ -23,5 +23,14 @@
   ],
   "videos": [],
   "events": [],
-  "downloads": []
+  "downloads": [],
+  "featuredSingle": {
+    "enabled": true,
+    "floating": true,
+    "label": "FEATURED SINGLE",
+    "title": "Featured release",
+    "artist": "DRAX 404",
+    "cover": "",
+    "url": "https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW"
+  }
 }
