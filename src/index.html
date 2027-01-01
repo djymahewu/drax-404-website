@@ -350,6 +350,47 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 <footer><span>© 2027 DRAX 404</span><span><a data-sp href="#" target="_blank" rel="noopener">Spotify</a> · <a data-wa href="#" target="_blank" rel="noopener">WhatsApp</a></span><span id="social-footer"></span></footer>
 
 
+<!-- Featured single widget: content and visibility are controlled in /admin. -->
+<style>
+#featured-single-widget{position:fixed;z-index:38;left:14px;bottom:14px;width:min(265px,calc(100vw - 190px));min-width:175px;display:none;overflow:hidden;border:1px solid rgba(47,211,200,.65);border-radius:13px;background:rgba(16,16,20,.96);box-shadow:0 12px 36px #000a,0 0 20px rgba(47,211,200,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);user-select:none}
+#featured-single-widget.on{display:block}
+#featured-single-widget .fs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;color:var(--a2);font:700 9px var(--b,Arial);letter-spacing:.12em;text-transform:uppercase;cursor:grab;touch-action:none}
+#featured-single-widget .fs-head:active{cursor:grabbing}
+#featured-single-widget .fs-close{border:0;background:transparent;color:#fff;font-size:17px;line-height:1;padding:0 3px;cursor:pointer}
+#featured-single-widget .fs-body{display:grid;grid-template-columns:62px minmax(0,1fr);gap:9px;align-items:center;padding:0 9px 9px}
+#featured-single-widget .fs-cover{width:62px;height:62px;object-fit:cover;border-radius:8px;background:#24242a}
+#featured-single-widget .fs-copy{min-width:0}
+#featured-single-widget .fs-title{font:800 11px/1.3 var(--d,Arial);margin:0 0 3px;overflow-wrap:anywhere}
+#featured-single-widget .fs-artist{font-size:10px;color:var(--mute);margin:0 0 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#featured-single-widget .fs-link{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border-radius:30px;background:var(--a);color:#071111;text-decoration:none;font-size:10px;font-weight:800}
+@media(max-width:520px){#featured-single-widget{left:8px;bottom:8px;width:174px;min-width:0;border-radius:10px}#featured-single-widget .fs-head{font-size:8px;padding:5px 7px}#featured-single-widget .fs-body{grid-template-columns:48px minmax(0,1fr);gap:7px;padding:0 7px 7px}#featured-single-widget .fs-cover{width:48px;height:48px}#featured-single-widget .fs-title{font-size:10px}#featured-single-widget .fs-artist{font-size:9px}#featured-single-widget .fs-link{font-size:9px;padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){#featured-single-widget{scroll-behavior:auto}}
+</style>
+<aside id="featured-single-widget" aria-label="Featured DRAX 404 single">
+ <div class="fs-head"><span id="fs-label">FEATURED SINGLE</span><button class="fs-close" type="button" aria-label="Hide featured single">×</button></div>
+ <div class="fs-body"><img class="fs-cover" id="fs-cover" alt="Featured single artwork"><div class="fs-copy"><h3 class="fs-title" id="fs-title"></h3><p class="fs-artist" id="fs-artist"></p><a class="fs-link" id="fs-link" href="#" target="_blank" rel="noopener">Listen now</a></div></div>
+</aside>
+<script>
+(function(){
+ var box=document.getElementById("featured-single-widget"),data=(window.SITE||{}).featuredSingle||{};
+ if(!box||data.enabled===false||data.floating===false)return;
+ var title=String(data.title||"Featured release").trim(),label=String(data.label||"FEATURED SINGLE").trim(),artist=String(data.artist||"DRAX 404").trim(),url=String(data.url||"https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW").trim(),cover=String(data.cover||"").trim();
+ try{var u=new URL(url);if(u.protocol!=="https:"&&u.protocol!=="http:")throw new Error();}catch(e){url="https://open.spotify.com/artist/4kfh6U9h2LT9GyMetnFltW"}
+ document.getElementById("fs-label").textContent=label||"FEATURED SINGLE";
+ document.getElementById("fs-title").textContent=title;
+ document.getElementById("fs-artist").textContent=artist;
+ document.getElementById("fs-link").href=url;
+ var img=document.getElementById("fs-cover");img.src=cover||((window.SITE||{}).images||{}).cover||"";
+ img.alt=(title||"Featured single")+" artwork";if(!img.src)img.style.display="none";
+ box.classList.add("on");
+ var close=box.querySelector(".fs-close"),head=box.querySelector(".fs-head"),drag=false,sx=0,sy=0,ox=0,oy=0;
+ close.addEventListener("click",function(e){e.stopPropagation();box.remove()});
+ head.addEventListener("pointerdown",function(e){if(e.target===close)return;drag=true;var r=box.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;box.style.left=ox+"px";box.style.top=oy+"px";box.style.right="auto";box.style.bottom="auto";head.setPointerCapture(e.pointerId)});
+ head.addEventListener("pointermove",function(e){if(!drag)return;var x=Math.max(0,Math.min(innerWidth-box.offsetWidth,ox+e.clientX-sx)),y=Math.max(0,Math.min(innerHeight-box.offsetHeight,oy+e.clientY-sy));box.style.left=x+"px";box.style.top=y+"px"});
+ function end(){drag=false}head.addEventListener("pointerup",end);head.addEventListener("pointercancel",end);
+})();
+</script>
+
 <!-- Floating DRAX 404 performance overlay -->
 <style>
 #drax-float{position:fixed;z-index:40;right:16px;bottom:16px;width:clamp(170px,22vw,230px);background:#101014;border:1px solid rgba(47,211,200,.8);border-radius:12px;overflow:hidden;box-shadow:0 10px 32px rgba(0,0,0,.62),0 0 18px rgba(47,211,200,.14);user-select:none}
