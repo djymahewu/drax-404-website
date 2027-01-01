@@ -191,6 +191,19 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 .event-card .btn{margin-top:1rem}
 @media(max-width:699px){.video-grid,.events-grid{grid-template-columns:1fr}}
 
+
+/* HAPPY NEW YEAR 2027 — homepage-only celebration */
+.ny27{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:1rem;overflow:hidden;margin:0 0 1.5rem;padding:1rem 1.2rem;border:1px solid rgba(166,243,236,.35);border-radius:1rem;background:linear-gradient(110deg,rgba(47,211,200,.13),rgba(20,20,23,.92) 48%,rgba(255,60,110,.12));box-shadow:0 12px 45px rgba(47,211,200,.08)}
+.ny27:before,.ny27:after{content:"";position:absolute;width:9rem;height:9rem;border-radius:50%;pointer-events:none;z-index:-1;background:repeating-conic-gradient(from 0deg,rgba(166,243,236,.9) 0deg 2deg,transparent 2deg 18deg);mask:radial-gradient(circle,transparent 0 15%,#000 16% 18%,transparent 19% 100%);opacity:.55;animation:nyburst 12s linear infinite}
+.ny27:before{right:8%;top:-5.5rem}.ny27:after{right:34%;bottom:-7rem;animation-delay:-6s;transform:scale(.7)}
+.ny27-copy{min-width:0}.ny27-kicker{display:block;color:var(--a2);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.ny27 strong{display:block;margin:.15rem 0;font-family:var(--d);font-size:clamp(1rem,4vw,1.65rem);line-height:1.25;letter-spacing:-.035em}
+.ny27 p{margin:0;color:var(--mute);font-size:.88rem}
+.ny27-year{flex:none;font-family:var(--d);font-size:clamp(1.5rem,7vw,3.2rem);font-weight:800;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px var(--a2);text-shadow:0 0 25px rgba(47,211,200,.25)}
+.ny27-spark{color:var(--a2);padding:0 .15rem;animation:nyspark 2.2s ease-in-out infinite}
+@keyframes nyburst{to{transform:rotate(360deg)}}@keyframes nyspark{50%{opacity:.35;transform:scale(.7)}}
+@media(max-width:480px){.ny27{align-items:flex-start;padding:.9rem}.ny27-year{align-self:center}}
+@media(prefers-reduced-motion:reduce){.ny27:before,.ny27:after,.ny27-spark{animation:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -219,6 +232,14 @@ nav.on{display:flex}nav a{font-family:var(--d);font-size:1.6rem;color:var(--ink)
 
 <main>
 <section class="page" id="home">
+  <div class="ny27" role="note" aria-label="Happy New Year 2027">
+    <div class="ny27-copy">
+      <span class="ny27-kicker"><span class="ny27-spark" aria-hidden="true">✦</span> A new chapter begins <span class="ny27-spark" aria-hidden="true">✦</span></span>
+      <strong>HAPPY NEW YEAR 2027</strong>
+      <p>New energy. New sounds. Bigger moves.</p>
+    </div>
+    <span class="ny27-year" aria-hidden="true">’27</span>
+  </div>
   <div class="hero">
     <div>
       <h1><span class="sh">DRAX</span><span class="n">404</span></h1>
