@@ -12,9 +12,9 @@ export default async function handler(req,res){
       if(c.videos===undefined)c.videos=[];
       if(c.featuredSingle!==undefined){
         const f=c.featuredSingle;
-        if(!f||typeof f!=="object"||Array.isArray(f)||typeof f.enabled!=="boolean"||typeof f.floating!=="boolean"||typeof f.label!=="string"||typeof f.title!=="string"||typeof f.artist!=="string"||typeof f.cover!=="string"||typeof f.url!=="string"||f.label.length>40||f.title.length>120||f.artist.length>120||f.cover.length>2000||f.url.length>2000)return res.status(400).json({error:"Featured single details are invalid or too long."});
+        if(!f||typeof f!=="object"||Array.isArray(f)||typeof f.enabled!=="boolean"||typeof f.floating!=="boolean"||typeof f.label!=="string"||typeof f.title!=="string"||typeof f.artist!=="string"||typeof f.cover!=="string"||typeof f.url!=="string"||typeof f.audioUrl!=="string"||f.audioUrl.length>2000||f.label.length>40||f.title.length>120||f.artist.length>120||f.cover.length>2000||f.url.length>2000)return res.status(400).json({error:"Featured single details are invalid or too long."});
         if(f.url){try{const u=new URL(f.url);if(u.protocol!=="https:"&&u.protocol!=="http:")throw new Error();}catch(e){return res.status(400).json({error:"Featured single link must be a valid http or https URL."});}}
-        if(f.cover){try{const u=new URL(f.cover);if(u.protocol!=="https:"&&u.protocol!=="http:")throw new Error();}catch(e){return res.status(400).json({error:"Featured cover must be a valid image URL."});}}
+        if(f.cover){try{const u=new URL(f.cover);if(u.protocol!=="https:"&&u.protocol!=="http:")throw new Error();}catch(e){return res.status(400).json({error:"Featured cover must be a valid image URL."});}}if(f.audioUrl){try{const u=new URL(f.audioUrl);if((u.protocol!=="https:"&&u.protocol!=="http:")||!/\\.mp3(?:$|[?#])/i.test(u.href))throw new Error();}catch(e){return res.status(400).json({error:"Full song audio must be a direct MP3 URL."});}}
       }
       if(c.events===undefined)c.events=[];
       if(c.downloads===undefined)c.downloads=[];
